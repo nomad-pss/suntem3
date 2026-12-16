@@ -1,0 +1,4 @@
+# Videoclipurile și planșele de control se refac cu film/exporta.sh
+*.mp4
+film/*.png
+node_modules/

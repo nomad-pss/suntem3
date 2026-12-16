@@ -1,0 +1,27 @@
+# Andra, Andru și pisica
+
+Povești animate scurte, în română, desenate și animate din cod. Nu folosesc biblioteci externe.
+
+- `Povesti-animate.html`: colecția cu meniu. Se deschide direct în browser.
+- `film/`: personajele, episoadele, sunetul și exportul video.
+- `colectie/`: șablonul paginii (`pagina.html`) și scriptul care o construiește (`build.js`).
+- `Personaje.md`: descrierea personajelor și lista episoadelor.
+
+## Comenzi
+
+Ai nevoie de Node. Pentru video ai nevoie și de Google Chrome, instalat în locul obișnuit din Windows, și de Git Bash.
+
+```
+node colectie/build.js      # reface Povesti-animate.html
+bash film/exporta.sh        # exportă toate episoadele ca MP4
+bash film/exporta.sh 3 7    # exportă doar episoadele 3 și 7
+```
+
+Videoclipurile exportate apar în folderul principal și nu intră în Git.
+
+## Un episod nou
+
+1. Adaugă `film/epN.js`.
+2. Adaugă-l în lista din `film/exporta.sh` și în `Personaje.md`.
+3. Adaugă un rând în `EP` din `colectie/build.js` și actualizează numărul de povești din `colectie/pagina.html`.
+4. Rulează `node colectie/build.js`.

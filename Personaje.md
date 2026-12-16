@@ -1,0 +1,32 @@
+# Personajele seriei
+
+## Andra
+- Optimistă, expresivă, se lasă ușor tentată (telefon, reduceri).
+- Fixistă, dar nu o ajută prea mult: uită ce voia să facă.
+- Ține pisica la o oarecare distanță. Nu suportă să i se urce pe haine.
+- Aspect: coc șaten, hanorac galben; iarna, palton roșu cu fular crem.
+
+## Andru, iubitul Andrei
+- Mai practic și mai calculat decât ea.
+- Excepție: la cumpărături, pentru că vrea să-i facă Andrei toate poftele.
+- Foarte atașat de pisică.
+- Timid, dar amuzant și sociabil.
+- Tăcut, până se enervează. Uneori îl enervează orice.
+- Aspect (aprobat): păr închis, ciufulit, barbă scurtă, hanorac albastru; iarna, geacă verde.
+
+## Pisica
+- Gri, rotofeie, îi judecă pe toți. Cu Andru se topește (propunere).
+- Încă nu are nume.
+
+## Episoade
+1. Azi mă culc devreme (Andra)
+2. Cadourile de Crăciun (Andra)
+3. Doar după pâine (Andra)
+4. El e Andru (amândoi)
+5. Andru e calm (Andru)
+6. Andru la petrecerea firmei (Andru)
+7. Nu sunt nervos (amândoi)
+8. Andra are un sistem (Andra, cu Andru la final)
+9. Bradul și pisica (amândoi)
+10. Suntem doar doi – masa de Crăciun (amândoi)
+11. Revelion pe front (pisica, cu amândoi)
