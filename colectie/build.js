@@ -1,4 +1,4 @@
-// Construiește ../Povesti-animate.html din episoadele din ../film:  node build.js
+// Construiește ../index.html din episoadele din ../film:  node build.js
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const F=n=>fs.readFileSync(path.join(__dirname,'../film',n+'.js'),'utf8');
 const EP=[
@@ -28,4 +28,4 @@ let tot=0;const parts=EP.map((e,i)=>{const{h,r}=harta(e);tot+=r;e.s=Math.round(r
   return`S.push(function(){${scene}\n${ritm.split('function faRitm')[0]}\n${audio}\n${e.eps.map(x=>fnt(F(x))).join('\n')}\nHARTA=${JSON.stringify(h)};return{${i===8?HERO:''}draw:(x,y)=>render(x,Math.min(ST(y),DUR-.001)),still:(x,t)=>render(x,t),len:RT(DUR),audio:()=>makeAudio()};});`;});
 const meta=EP.map(({eps,...m})=>m);
 const html=fs.readFileSync(path.join(__dirname,'pagina.html'),'utf8').replace('/*POVESTI*/',()=>('const S=[];\n'+parts.join('\n')).replaceAll('</script','<\\/script')).replace('/*META*/[]',()=>JSON.stringify(meta));
-fs.writeFileSync(path.join(__dirname,'../Povesti-animate.html'),html);console.log('total',Math.round(tot),'s,',(html.length/1024).toFixed(0)+' KB');
+fs.writeFileSync(path.join(__dirname,'../index.html'),html);console.log('total',Math.round(tot),'s,',(html.length/1024).toFixed(0)+' KB');

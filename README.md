@@ -2,7 +2,8 @@
 
 Povești animate scurte, în română, desenate și animate din cod. Nu folosesc biblioteci externe.
 
-- `Povesti-animate.html`: colecția cu meniu. Se deschide direct în browser.
+- `index.html`: colecția cu meniu. Se deschide direct în browser și e pagina principală de pe https://suntem3.run.place.
+- `Povesti-animate.html`: trimite la `index.html`, pentru linkurile vechi.
 - `film/`: personajele, episoadele, sunetul și exportul video.
 - `colectie/`: șablonul paginii (`pagina.html`) și scriptul care o construiește (`build.js`).
 - `Personaje.md`: descrierea personajelor și lista episoadelor.
@@ -12,7 +13,7 @@ Povești animate scurte, în română, desenate și animate din cod. Nu folosesc
 Ai nevoie de Node. Pentru video ai nevoie și de Google Chrome, instalat în locul obișnuit din Windows, și de Git Bash.
 
 ```
-node colectie/build.js      # reface Povesti-animate.html
+node colectie/build.js      # reface index.html
 bash film/exporta.sh        # exportă toate episoadele ca MP4
 bash film/exporta.sh 3 7    # exportă doar episoadele 3 și 7
 ```
