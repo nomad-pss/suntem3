@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><title>Povești animate</title>
-<meta name="claude:search" content="O colecție de unsprezece povești scurte, desenate și animate, în română, despre Andra, Andru și pisica lor. Alegi o poveste din meniu și o urmărești pe ecran, cu text și sunet. Stil de desen animat, cu contur gros și culori vii. Se mai poate numi serial de benzi desenate animate sau bibliotecă de clipuri.">
+<meta name="claude:search" content="O colecție de {NR} povești scurte, desenate și animate, în română, despre Andra, Andru și pisica lor. Alegi o poveste din meniu și o urmărești pe ecran, cu text și sunet. Stil de desen animat, cu contur gros și culori vii. Are flux RSS pentru episoadele noi. Se mai poate numi serial de benzi desenate animate sau bibliotecă de clipuri.">
+<link rel="alternate" type="application/rss+xml" title="Episoade noi" href="feed.xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
 <style>
@@ -24,15 +25,15 @@ nav button{min-height:44px;padding:6px 18px;border:3px solid var(--ink);border-r
 nav button:hover{background:#ffd769}
 nav button[aria-pressed=true]{background:var(--ink);color:#fff}
 #lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:22px 18px;list-style:none;margin:0;padding:0}
-#lista button{display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;background:var(--paper);border:4px solid var(--ink);border-radius:20px;overflow:hidden;transition:transform .15s}
+#lista button{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;background:var(--paper);border:4px solid var(--ink);border-radius:20px;overflow:hidden;transition:transform .15s}
 #lista button:hover{transform:translateY(-5px)}
 #lista canvas{display:block;width:100%;aspect-ratio:1/1;border-bottom:4px solid var(--ink);background:var(--ink)}
 #lista div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 #lista b{font-weight:900;font-size:19px;line-height:1.15}
 #lista span{font-size:15px;line-height:1.35}
 #lista small{margin-top:auto;padding-top:6px;font-size:14px;font-weight:800;color:#7a3140}
-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#1b1230;color:#fff}
-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center}
+#player{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#1b1230;color:#fff}
+#player[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center}
 dialog :focus-visible{outline-color:#ffe36b}
 .sus,.jos{width:100%;max-width:640px;padding:8px 12px;display:flex;align-items:center;gap:8px}
 .sus h2{flex:1;margin:0;font-size:18px;font-weight:900;line-height:1.15;text-align:right}
@@ -46,13 +47,29 @@ dialog svg{width:22px;height:22px;fill:currentColor;display:block}
 #final p{margin:0;font-weight:800}
 #final .alt{background:none}
 [hidden]{display:none!important}
+.rand{display:flex;flex-wrap:wrap;gap:10px}
+.alt2{background:none;color:#fff;border-color:#fff}.alt2:hover{background:#fff;color:var(--ink)}
+.nou{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:0 12px;font-weight:900;font-size:15px;line-height:28px}
+#abo{border:5px solid var(--ink);border-radius:22px;padding:24px;width:min(480px,calc(100% - 32px));background:var(--paper);color:var(--ink)}
+#abo::backdrop{background:rgba(27,18,48,.7)}
+#abo h2{margin:0 0 8px;font-size:28px;font-weight:900;line-height:1.1}
+#abo p{margin:0 0 14px}
+#abo .cop{display:flex;gap:8px;margin-bottom:14px}
+#abo input{flex:1;font:inherit;font-size:16px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+#abo .big{font-size:16px;padding:8px 16px}
 input[type=range]{flex:1;height:44px;margin:0;accent-color:#ffe36b;cursor:pointer}
 #timp{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:640px){header>div{grid-template-columns:minmax(0,1fr);gap:0}header section{padding:28px 0 8px}#lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#lista div{padding:10px}#lista b{font-size:17px}#timp{display:none}}
 @media(prefers-reduced-motion:reduce){#lista button{transition:none}#lista button:hover{transform:none}}
 </style></head><body>
-<header><div><section><h1>Povești animate cu Andra, Andru și pisica</h1><p>Unsprezece povești scurte despre viața de zi cu zi. Alege una și apasă pe ea.</p><button class="big" id="oricare">Alege tu pentru mine</button></section><canvas id="hero" width="1200" height="860" role="img" aria-label="Andra face cu mâna, Andru zâmbește, iar pisica îi judecă pe amândoi"></canvas></div></header>
+<header><div><section><h1>Povești animate cu Andra, Andru și pisica</h1><p>{Nr} povești scurte despre viața de zi cu zi. Alege una și apasă pe ea.</p><div class="rand"><button class="big" id="oricare">Alege tu pentru mine</button><button class="big alt2" id="abonare">Abonează-te</button></div></section><canvas id="hero" width="1200" height="860" role="img" aria-label="Andra face cu mâna, Andru zâmbește, iar pisica îi judecă pe amândoi"></canvas></div></header>
 <main><nav aria-label="Filtrează poveștile" id="filtre"></nav><ul id="lista"></ul></main>
+<dialog id="abo" aria-labelledby="abo-t"><h2 id="abo-t">Primește episoadele noi</h2>
+<p>Pune adresa de mai jos în Feedly, Inoreader sau orice aplicație de știri care citește RSS. Episoadele noi apar acolo singure, fără cont și fără e-mail.</p>
+<div class="cop"><input id="flux" readonly value="{SITE}feed.xml" aria-label="Adresa fluxului RSS"><button class="big" id="copiaza">Copiază</button></div>
+<p id="copiat" role="status"></p>
+<p>Pe acest dispozitiv, episoadele pe care nu le-ai văzut sunt marcate cu <b>Nou</b>.</p>
+<button class="big" id="abo-x">Am înțeles</button></dialog>
 <dialog id="player" aria-labelledby="titlu">
 <div class="sus"><button class="k" id="inapoi"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg>Meniu</button><h2 id="titlu"></h2></div>
 <div id="cadru"><canvas id="ecran" width="1080" height="1920" role="img"></canvas><div id="stare" role="status" hidden>Pregătesc sunetul…</div>
@@ -65,10 +82,10 @@ input[type=range]{flex:1;height:44px;margin:0;accent-color:#ffe36b;cursor:pointe
 <script>
 {
 const M=/*META*/[],$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const made=[],st=i=>made[i]||(made[i]=S[i]()),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const EROU=M.findIndex(m=>m.id==='bradul-si-pisica'),made=[],st=i=>made[i]||(made[i]=S[i]()),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const FIL=[['toate','Toate'],['andra','Cu Andra'],['andru','Cu Andru'],['amandoi','Cu amândoi'],['pisica','Cu pisica'],['craciun','De sărbători']];
 $('filtre').innerHTML=FIL.map(([k,n],i)=>`<button data-k="${k}" aria-pressed="${!i}">${n}</button>`).join('');
-$('lista').innerHTML=M.map((m,i)=>`<li><button data-i="${i}"><canvas width="432" height="432"></canvas><div><b>${m.t}</b><span>${m.d}</span><small>${m.s} de secunde</small></div></button></li>`).join('');
+$('lista').innerHTML=M.map((m,i)=>`<li><button data-i="${i}"><span class="nou" hidden>Nou</span><canvas width="432" height="432"></canvas><div><b>${m.t}</b><span>${m.d}</span><small>${m.s} de secunde</small></div></button></li>`).join('');
 $('filtre').onclick=e=>{const k=e.target.dataset.k;if(!k)return;for(const b of $('filtre').children)b.setAttribute('aria-pressed',b===e.target);[...$('lista').children].forEach((li,i)=>li.hidden=k!=='toate'&&!M[i].cu.includes(k));};
 $('lista').onclick=e=>{const b=e.target.closest('button');if(b)deschide(+b.dataset.i);};
 
@@ -81,7 +98,7 @@ const afise=(i=0)=>{if(i<M.length){afis(i);setTimeout(afise,0,i+1);}};
 const hx=$('hero').getContext('2d'),priv=[0,.15],tinta=[0,.15];let vede=true;
 addEventListener('pointermove',e=>{const r=$('hero').getBoundingClientRect();tinta[0]=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/400));tinta[1]=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/300));});
 new IntersectionObserver(a=>vede=a[0].isIntersecting).observe($('hero'));
-const erou=t=>{for(const q of[0,1])priv[q]+=(tinta[q]-priv[q])*.15;hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,1200,860);hx.translate(0,-100);st(8).hero(hx,t,priv);};
+const erou=t=>{for(const q of[0,1])priv[q]+=(tinta[q]-priv[q])*.15;hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,1200,860);hx.translate(0,-100);st(EROU).hero(hx,t,priv);};
 
 /* playerul */
 const dlg=$('player'),cx=$('ecran').getContext('2d'),IC={play:'M6 3v18l15-9z',pauza:'M5 4h5v16H5zM14 4h5v16h-5z',da:'M3 9v6h4l6 5V4L7 9zM16 8q4 4 0 8l1.500 1.500q5.500-5.500 0-11z',nu:'M3 9v6h4l6 5V4L7 9zM15 9l1.500-1.500L19 10l2.500-2.500L23 9l-2.500 3 2.500 3-1.500 1.500L19 14l-2.500 2.500L15 15l2.500-3z'};
@@ -94,7 +111,7 @@ const deseneaza=()=>{const L=st(cur).len;st(cur).draw(cx,poz);$('bara').value=po
 const porneste=()=>{if(poz>=st(cur).len-.02)poz=0;$('final').hidden=true;merge=true;baza=acum()-poz;ac?.resume?.();canta();butoane();};
 const opreste=()=>{merge=false;taie();butoane();};
 const sari=p=>{poz=Math.max(0,Math.min(st(cur).len,p));baza=acum()-poz;$('final').hidden=true;deseneaza();if(merge)canta();};
-async function deschide(i){opreste();const eu=++tura;cur=(i+M.length)%M.length;poz=0;$('titlu').textContent=M[cur].t;$('ecran').setAttribute('aria-label',M[cur].t+'. '+M[cur].d);$('bara').max=st(cur).len;$('final').hidden=true;
+async function deschide(i){opreste();const eu=++tura;cur=(i+M.length)%M.length;poz=0;$('titlu').textContent=M[cur].t;vazut(cur);$('ecran').setAttribute('aria-label',M[cur].t+'. '+M[cur].d);$('bara').max=st(cur).len;$('final').hidden=true;
   if(!dlg.open)dlg.showModal();deseneaza();$('play').focus({preventScroll:true});try{history.replaceState(null,'','#'+M[cur].id);}catch{}
   if(!ac)try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=new AudioContext();vol=ac.createGain();vol.gain.value=mut?0:1.7;const k=ac.createDynamicsCompressor();k.threshold.value=-30;k.knee.value=12;k.ratio.value=10;k.attack.value=.003;k.release.value=.2;k.connect(vol);intrare=k;vol.connect(ac.destination);ac.onstatechange=()=>{if(ac.state==='running'&&merge)canta();};}catch{}
   ac?.resume?.();if(ac&&!sunete[cur]){$('stare').hidden=false;const n=cur;await new Promise(r=>setTimeout(r,30));
@@ -107,6 +124,12 @@ $('play').onclick=$('ecran').onclick=comuta;$('iar').onclick=()=>{poz=0;porneste
 $('prev').onclick=()=>deschide(cur-1);$('next').onclick=$('next2').onclick=()=>deschide(cur+1);
 $('bara').oninput=e=>sari(+e.target.value);
 $('sunet').onclick=()=>{mut=!mut;if(vol)vol.gain.value=mut?0:1.7;butoane();};
+const vazute=(()=>{try{return new Set(JSON.parse(localStorage.getItem('vazute')||'[]'))}catch{return new Set()}})(),prima=!vazute.size;
+const marcheaza=()=>[...$('lista').children].forEach((li,i)=>li.querySelector('.nou').hidden=!M[i].nou||vazute.has(M[i].id));
+const vazut=i=>{vazute.add(M[i].id);try{localStorage.setItem('vazute',JSON.stringify([...vazute]))}catch{}marcheaza();};
+if(prima)M.forEach(m=>{if(!m.nou)vazute.add(m.id)});marcheaza();
+$('abonare').onclick=()=>{$('copiat').textContent='';$('abo').showModal();};$('abo-x').onclick=()=>$('abo').close();
+$('copiaza').onclick=async()=>{try{await navigator.clipboard.writeText($('flux').value);$('copiat').textContent='Adresa a fost copiată.';}catch{$('flux').select();$('copiat').textContent='Selectează adresa și copiaz-o manual.';}};
 $('oricare').onclick=()=>deschide(Math.floor(Math.random()*M.length));
 dlg.addEventListener('keydown',e=>{if(e.target.id==='bara')return;if(e.key==='ArrowRight')sari(poz+3);else if(e.key==='ArrowLeft')sari(poz-3);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();comuta();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&merge)opreste();});

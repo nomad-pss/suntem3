@@ -3,6 +3,7 @@
 Povești animate scurte, în română, desenate și animate din cod. Nu folosesc biblioteci externe.
 
 - `index.html`: colecția cu meniu. Se deschide direct în browser și e pagina principală de pe https://suntem3.run.place.
+- `feed.xml`: fluxul RSS pentru abonare, generat odată cu pagina.
 - `Povesti-animate.html`: trimite la `index.html`, pentru linkurile vechi.
 - `film/`: personajele, episoadele, sunetul și exportul video.
 - `colectie/`: șablonul paginii (`pagina.html`) și scriptul care o construiește (`build.js`).
@@ -24,5 +25,5 @@ Videoclipurile exportate apar în folderul principal și nu intră în Git.
 
 1. Adaugă `film/epN.js`.
 2. Adaugă-l în lista din `film/exporta.sh` și în `Personaje.md`.
-3. Adaugă un rând în `EP` din `colectie/build.js` și actualizează numărul de povești din `colectie/pagina.html`.
-4. Rulează `node colectie/build.js`.
+3. Adaugă un rând în `EP` din `colectie/build.js`, în ordinea în care vrei să apară, cu `nou:'AAAA-LL-ZZ'` (data apariției). Data pune eticheta „Nou” și intră în RSS. Numărul de povești se actualizează singur.
+4. Rulează `node colectie/build.js`, apoi fă commit și push. Site-ul și fluxul RSS se actualizează în câteva minute.
