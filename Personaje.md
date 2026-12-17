@@ -31,3 +31,4 @@
 10. Bradul și pisica (amândoi)
 11. Suntem doar doi – masa de Crăciun (amândoi)
 12. Revelion pe front (pisica, cu amândoi)
+13. Aspiratorul (amândoi; Andru la Smart Bazar Pitești, la Andreea și Bogdan)
