@@ -24,7 +24,8 @@ const harta=e=>{ // ritmul de citire, calculat o dată aici
 const HERO=`hero(x,t,m){c=x;ARM=HOOD;const bl=t%3.7<.13,b2=(t+1.6)%4.3<.13;
   G(345,470+sin(t*1.8)*5,-.02,1,()=>{torso();head({eye:bl?['closed','closed']:['open','open'],gx:m[0],gy:m[1],mouth:'laugh',browUp:8,bun:sin(t*1.8)*.03});withArm(HOOD,()=>arm(-232,350,-205,90+sin(t*5)*14,-120,60));hand(-205,78+sin(t*5)*14,1.4);});
   G(915,450-sin(t*1.8)*5,.02,1,()=>{andruBody();andruHead({eye:b2?['closed','closed']:['open','open'],gx:m[0],gy:m[1],mouth:'smile'});});
-  cat(632,760,1.12,{t:t*.6,judge:.75,gx:m[0],gy:m[1]});},`;
+  cat(632,760,1.12,{t:t*.6,judge:.75,gx:m[0],gy:m[1]});},
+  pisoi(x,t){c=x;ARM=HOOD;cat(230,250,.95,{t:t*.8,judge:.55+.15*sin(t*1.3),gx:sin(t*.9)*.5,gy:-.6,rot:sin(t*1.1)*.06});},`;
 let tot=0;const parts=EP.map((e,i)=>{const{h,r}=harta(e);tot+=r;e.s=Math.round(r);console.log(String(i+1).padStart(2),e.t,r.toFixed(1)+' s');
   return`S.push(function(){${scene}\n${ritm.split('function faRitm')[0]}\n${audio}\n${e.eps.map(x=>fnt(F(x))).join('\n')}\nHARTA=${JSON.stringify(h)};return{${e.id==='bradul-si-pisica'?HERO:''}draw:(x,y)=>render(x,Math.min(ST(y),DUR-.001)),still:(x,t)=>render(x,t),len:RT(DUR),audio:()=>makeAudio()};});`;});
 const SITE='https://suntem3.run.place/',NR=['','o','două','trei','patru','cinci','șase','șapte','opt','nouă','zece','unsprezece','douăsprezece','treisprezece','paisprezece','cincisprezece','șaisprezece','șaptesprezece','optsprezece','nouăsprezece','douăzeci'];

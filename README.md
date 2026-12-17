@@ -3,7 +3,7 @@
 Povești animate scurte, în română, desenate și animate din cod. Nu folosesc biblioteci externe.
 
 - `index.html`: colecția cu meniu. Se deschide direct în browser și e pagina principală de pe https://suntem3.run.place.
-- `feed.xml`: fluxul RSS pentru abonare, generat odată cu pagina.
+- `feed.xml`: fluxul RSS, generat odată cu pagina. Butonul „Abonează-te” e deocamdată inactiv și arată doar pisica cu „În curând…”.
 - `Povesti-animate.html`: trimite la `index.html`, pentru linkurile vechi.
 - `film/`: personajele, episoadele, sunetul și exportul video.
 - `colectie/`: șablonul paginii (`pagina.html`) și scriptul care o construiește (`build.js`).

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><title>Povești animate</title>
-<meta name="claude:search" content="O colecție de douăsprezece povești scurte, desenate și animate, în română, despre Andra, Andru și pisica lor. Alegi o poveste din meniu și o urmărești pe ecran, cu text și sunet. Stil de desen animat, cu contur gros și culori vii. Are flux RSS pentru episoadele noi. Se mai poate numi serial de benzi desenate animate sau bibliotecă de clipuri.">
+<meta name="claude:search" content="O colecție de douăsprezece povești scurte, desenate și animate, în română, despre Andra, Andru și pisica lor. Alegi o poveste din meniu și o urmărești pe ecran, cu text și sunet. Stil de desen animat, cu contur gros și culori vii. Se mai poate numi serial de benzi desenate animate sau bibliotecă de clipuri.">
 <link rel="alternate" type="application/rss+xml" title="Episoade noi" href="feed.xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
@@ -48,28 +48,23 @@ dialog svg{width:22px;height:22px;fill:currentColor;display:block}
 #final .alt{background:none}
 [hidden]{display:none!important}
 .rand{display:flex;flex-wrap:wrap;gap:10px}
-.alt2{background:none;color:#fff;border-color:#fff}.alt2:hover{background:#fff;color:var(--ink)}
+.alt2{background:none;color:#fff;border-color:rgba(255,255,255,.55);border-style:dashed;opacity:.75}.alt2:hover{opacity:1}
 .nou{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:0 12px;font-weight:900;font-size:15px;line-height:28px}
-#abo{border:5px solid var(--ink);border-radius:22px;padding:24px;width:min(480px,calc(100% - 32px));background:var(--paper);color:var(--ink)}
+#abo{border:0;padding:0;background:none;overflow:visible;width:min(340px,calc(100% - 32px));text-align:center;color:var(--ink)}
+#abo[open]{display:grid;justify-items:center;gap:6px}
+#pis{width:100%;aspect-ratio:1;display:block;margin-top:-18px}
+.bula{position:relative;margin:0;background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:10px 24px;font-size:28px;font-weight:900}
+.bula::after{content:"";position:absolute;left:50%;bottom:-17px;width:26px;height:26px;margin-left:-13px;background:var(--paper);border:4px solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
 #abo::backdrop{background:rgba(27,18,48,.7)}
-#abo h2{margin:0 0 8px;font-size:28px;font-weight:900;line-height:1.1}
-#abo p{margin:0 0 14px}
-#abo .cop{display:flex;gap:8px;margin-bottom:14px}
-#abo input{flex:1;font:inherit;font-size:16px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
 #abo .big{font-size:16px;padding:8px 16px}
 input[type=range]{flex:1;height:44px;margin:0;accent-color:#ffe36b;cursor:pointer}
 #timp{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:640px){header>div{grid-template-columns:minmax(0,1fr);gap:0}header section{padding:28px 0 8px}#lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#lista div{padding:10px}#lista b{font-size:17px}#timp{display:none}}
 @media(prefers-reduced-motion:reduce){#lista button{transition:none}#lista button:hover{transform:none}}
 </style></head><body>
-<header><div><section><h1>Povești animate cu Andra, Andru și pisica</h1><p>Douăsprezece povești scurte despre viața de zi cu zi. Alege una și apasă pe ea.</p><div class="rand"><button class="big" id="oricare">Alege tu pentru mine</button><button class="big alt2" id="abonare">Abonează-te</button></div></section><canvas id="hero" width="1200" height="860" role="img" aria-label="Andra face cu mâna, Andru zâmbește, iar pisica îi judecă pe amândoi"></canvas></div></header>
+<header><div><section><h1>Povești animate cu Andra, Andru și pisica</h1><p>Douăsprezece povești scurte despre viața de zi cu zi. Alege una și apasă pe ea.</p><div class="rand"><button class="big" id="oricare">Alege tu pentru mine</button><button class="big alt2" id="abonare" aria-disabled="true">Abonează-te</button></div></section><canvas id="hero" width="1200" height="860" role="img" aria-label="Andra face cu mâna, Andru zâmbește, iar pisica îi judecă pe amândoi"></canvas></div></header>
 <main><nav aria-label="Filtrează poveștile" id="filtre"></nav><ul id="lista"></ul></main>
-<dialog id="abo" aria-labelledby="abo-t"><h2 id="abo-t">Primește episoadele noi</h2>
-<p>Pune adresa de mai jos în Feedly, Inoreader sau orice aplicație de știri care citește RSS. Episoadele noi apar acolo singure, fără cont și fără e-mail.</p>
-<div class="cop"><input id="flux" readonly value="https://suntem3.run.place/feed.xml" aria-label="Adresa fluxului RSS"><button class="big" id="copiaza">Copiază</button></div>
-<p id="copiat" role="status"></p>
-<p>Pe acest dispozitiv, episoadele pe care nu le-ai văzut sunt marcate cu <b>Nou</b>.</p>
-<button class="big" id="abo-x">Am înțeles</button></dialog>
+<dialog id="abo" aria-label="Abonarea vine în curând"><p class="bula">În curând…</p><canvas id="pis" width="460" height="460" role="img" aria-label="Pisica, cu un aer important"></canvas><button class="big" id="abo-x">Bine, aștept</button></dialog>
 <dialog id="player" aria-labelledby="titlu">
 <div class="sus"><button class="k" id="inapoi"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg>Meniu</button><h2 id="titlu"></h2></div>
 <div id="cadru"><canvas id="ecran" width="1080" height="1920" role="img"></canvas><div id="stare" role="status" hidden>Pregătesc sunetul…</div>
@@ -4507,7 +4502,8 @@ score=function({a,env,raw,tone,noise,music,mid}){const C=CUT,or=[[60,64,67,72],[
 HARTA=[[0,0,0.3,1],[0.3,0.3,2.6,1.23913],[2.6,3.15,5.2,1],[5.2,5.75,8,1],[8,8.55,10.2,1],[10.2,10.75,12.4,1],[12.4,12.95,12.68,1],[12.68,13.23,13.1,3.02381],[13.1,14.5,13.4,1],[13.4,14.8,15.2,1.17593],[15.2,16.91667,15.5,1],[15.5,17.21667,17.4,1.07895],[17.4,19.26667,20,1]];return{hero(x,t,m){c=x;ARM=HOOD;const bl=t%3.7<.13,b2=(t+1.6)%4.3<.13;
   G(345,470+sin(t*1.8)*5,-.02,1,()=>{torso();head({eye:bl?['closed','closed']:['open','open'],gx:m[0],gy:m[1],mouth:'laugh',browUp:8,bun:sin(t*1.8)*.03});withArm(HOOD,()=>arm(-232,350,-205,90+sin(t*5)*14,-120,60));hand(-205,78+sin(t*5)*14,1.4);});
   G(915,450-sin(t*1.8)*5,.02,1,()=>{andruBody();andruHead({eye:b2?['closed','closed']:['open','open'],gx:m[0],gy:m[1],mouth:'smile'});});
-  cat(632,760,1.12,{t:t*.6,judge:.75,gx:m[0],gy:m[1]});},draw:(x,y)=>render(x,Math.min(ST(y),DUR-.001)),still:(x,t)=>render(x,t),len:RT(DUR),audio:()=>makeAudio()};});
+  cat(632,760,1.12,{t:t*.6,judge:.75,gx:m[0],gy:m[1]});},
+  pisoi(x,t){c=x;ARM=HOOD;cat(230,250,.95,{t:t*.8,judge:.55+.15*sin(t*1.3),gx:sin(t*.9)*.5,gy:-.6,rot:sin(t*1.1)*.06});},draw:(x,y)=>render(x,Math.min(ST(y),DUR-.001)),still:(x,t)=>render(x,t),len:RT(DUR),audio:()=>makeAudio()};});
 S.push(function(){const W=1080,H=1920,FPS=30;let DUR=17.4,score=null;
 const INK='#2b1b33',SKIN='#ffd9bd',HOOD='#f2b632',HOODD='#d6952a',HAIR='#6b3f33';let ARM=HOOD;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -5687,12 +5683,12 @@ const vazute=(()=>{try{return new Set(JSON.parse(localStorage.getItem('vazute')|
 const marcheaza=()=>[...$('lista').children].forEach((li,i)=>li.querySelector('.nou').hidden=!M[i].nou||vazute.has(M[i].id));
 const vazut=i=>{vazute.add(M[i].id);try{localStorage.setItem('vazute',JSON.stringify([...vazute]))}catch{}marcheaza();};
 if(prima)M.forEach(m=>{if(!m.nou)vazute.add(m.id)});marcheaza();
-$('abonare').onclick=()=>{$('copiat').textContent='';$('abo').showModal();};$('abo-x').onclick=()=>$('abo').close();
-$('copiaza').onclick=async()=>{try{await navigator.clipboard.writeText($('flux').value);$('copiat').textContent='Adresa a fost copiată.';}catch{$('flux').select();$('copiat').textContent='Selectează adresa și copiaz-o manual.';}};
+const pis=$('pis').getContext('2d');
+$('abonare').onclick=()=>{$('abo').showModal();$('abo-x').focus();};$('abo-x').onclick=()=>$('abo').close();$('abo').onclick=e=>{if(e.target===$('abo'))$('abo').close();};
 $('oricare').onclick=()=>deschide(Math.floor(Math.random()*M.length));
 dlg.addEventListener('keydown',e=>{if(e.target.id==='bara')return;if(e.key==='ArrowRight')sari(poz+3);else if(e.key==='ArrowLeft')sari(poz-3);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();comuta();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&merge)opreste();});
-const pas=()=>{if(dlg.open){if(merge){poz=acum()-baza;const L=st(cur).len;if(poz>=L){poz=L;opreste();$('urm').textContent='Urmează: '+M[(cur+1)%M.length].t;$('final').hidden=false;$('next2').focus();}deseneaza();}}else if(vede&&!calm)erou(acum());requestAnimationFrame(pas);};
+const pas=()=>{if(dlg.open){if(merge){poz=acum()-baza;const L=st(cur).len;if(poz>=L){poz=L;opreste();$('urm').textContent='Urmează: '+M[(cur+1)%M.length].t;$('final').hidden=false;$('next2').focus();}deseneaza();}}else if($('abo').open){pis.setTransform(1,0,0,1,0,0);pis.clearRect(0,0,460,460);st(EROU).pisoi(pis,calm?0:acum());}else if(vede&&!calm)erou(acum());requestAnimationFrame(pas);};
 erou(1);butoane();afise();requestAnimationFrame(pas);
 document.fonts?.load('900 80px Nunito','Aăș').then(()=>afise()).catch(()=>{});
 const dinHash=()=>{const i=M.findIndex(m=>'#'+m.id===location.hash);if(i>=0&&i!==cur)deschide(i);};addEventListener('hashchange',dinHash);dinHash();
