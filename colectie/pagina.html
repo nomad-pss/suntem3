@@ -46,6 +46,9 @@ dialog svg{width:22px;height:22px;fill:currentColor;display:block}
 #final{position:absolute;inset:0;margin:auto;width:min(300px,88%);height:max-content;display:grid;gap:10px;background:var(--paper);color:var(--ink);border:5px solid var(--ink);border-radius:22px;padding:20px;text-align:center}
 #final p{margin:0;font-weight:800}
 #final .alt{background:none}
+footer{padding:0 16px 48px;text-align:center}
+footer a{display:inline-block;padding:4px;border-radius:12px;color:var(--ink);font-weight:800}
+footer img{display:block}
 [hidden]{display:none!important}
 .rand{display:flex;flex-wrap:wrap;gap:10px}
 .alt2{background:none;color:#fff;border-color:rgba(255,255,255,.55);border-style:dashed;opacity:.75}.alt2:hover{opacity:1}
@@ -64,6 +67,7 @@ input[type=range]{flex:1;height:44px;margin:0;accent-color:#ffe36b;cursor:pointe
 </style></head><body>
 <header><div><section><h1>Povești animate cu Andra, Andru și pisica</h1><p>{Nr} povești scurte despre viața de zi cu zi. Alege una și apasă pe ea.</p><div class="rand"><button class="big" id="oricare">Alege tu pentru mine</button><button class="big alt2" id="abonare" aria-disabled="true">Abonează-te</button></div></section><canvas id="hero" width="1200" height="860" role="img" aria-label="Andra face cu mâna, Andru zâmbește, iar pisica îi judecă pe amândoi"></canvas></div></header>
 <main><nav aria-label="Filtrează poveștile" id="filtre"></nav><ul id="lista"></ul></main>
+<footer><a href="https://ko-fi.com/N0N82CZP8Q" target="_blank" rel="noopener"><img height="36" style="border:0px;height:36px;" src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a></footer>
 <dialog id="abo" aria-label="Abonarea vine în curând"><p class="bula">În curând…</p><canvas id="pis" width="460" height="460" role="img" aria-label="Pisica, cu un aer important"></canvas><button class="big" id="abo-x">Bine, aștept</button></dialog>
 <dialog id="player" aria-labelledby="titlu">
 <div class="sus"><button class="k" id="inapoi"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg>Meniu</button><h2 id="titlu"></h2></div>
