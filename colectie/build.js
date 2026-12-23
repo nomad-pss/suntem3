@@ -14,7 +14,9 @@ const EP=[
  {id:'bradul-si-pisica',eps:['ep2','ep3','andru','ep9'],p:14,cu:['amandoi','craciun'],t:'Bradul și pisica',d:'Bradul e perfect, cu 10 cm între globuri. Pisica îl găsește interesant.'},
  {id:'suntem-doar-doi',eps:['ep2','ep3','andru','ep8','ep10'],p:5.2,cu:['amandoi','craciun'],t:'Suntem doar doi',d:'Masa de Crăciun e doar pentru doi, așa că Andra face puțin.'},
  {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'},
- {id:'aspiratorul',eps:['ep2','ep3','andru','ep8','ep13'],p:9,cu:['amandoi','pisica'],nou:'2026-12-18',t:'Aspiratorul',d:'Aspiratorul face PUF. Andru îl repară. Apoi merge la Smart Bazar.'}];
+ {id:'aspiratorul',eps:['ep2','ep3','andru','ep8','ep13'],p:9,cu:['amandoi','pisica'],nou:'2026-12-18',t:'Aspiratorul',d:'Aspiratorul face PUF. Andru îl repară. Apoi merge la Smart Bazar.'},
+ {id:'singura-acasa-1',eps:['ep2','ep3','andru','ep8','ep14'],p:14.6,cu:['pisica','craciun'],nou:'2026-12-23',t:'Singură acasă (1)',d:'Andra și Andru pleacă la cumpărături pentru o oră. A trecut o oră și un minut.'},
+ {id:'singura-acasa-2',eps:['ep2','ep3','andru','ep8','ep13','ep14','ep15'],p:9,cu:['pisica','craciun'],nou:'2026-12-23',t:'Singură acasă (2)',d:'Pisica s-a resemnat. Acum are casa liberă, un telefon și mulți prieteni.'}];
 const fnt=s=>s.replaceAll('"Segoe UI Black","Segoe UI"','"Segoe UI Black","Nunito","Segoe UI",sans-serif');
 const scene=fnt(F('scene')),ritm=F('ritm'),audio=F('export').split('/* MP4 minimal')[0];
 const harta=e=>{ // ritmul de citire, calculat o dată aici

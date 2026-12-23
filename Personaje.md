@@ -32,3 +32,5 @@
 11. Suntem doar doi – masa de Crăciun (amândoi)
 12. Revelion pe front (pisica, cu amândoi)
 13. Aspiratorul (amândoi; Andru la Smart Bazar Pitești, la Andreea și Bogdan)
+14. Singură acasă (1): panica și depresia (pisica; Andra și Andru la cumpărături)
+15. Singură acasă (2): resemnarea și petrecerea (pisica, cu motanii de la blocul 4)
