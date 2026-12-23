@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const F=n=>fs.readFileSync(path.join(__dirname,'../film',n+'.js'),'utf8');
 const EP=[
+ {id:'suntem-3',eps:['ep2','ep3','andru','ep8','ep13','ep14','ep16'],p:20,cu:['amandoi','pisica'],nou:'2026-12-23',t:'Suntem 3',d:'Genericul, ca la serialele de altădată. Toți se întorc spre cameră. Aproape toți.'},
  {id:'azi-ma-culc-devreme',eps:[],p:11.9,cu:['andra'],t:'Azi mă culc devreme',d:'E 23:00, iar Andra e în pat. Apoi vibrează telefonul.'},
  {id:'cadourile-de-craciun',eps:['ep2'],p:8.6,cu:['andra','craciun'],t:'Cadourile de Crăciun',d:'Anul ăsta Andra ia cadourile din timp. Are timp. Are destul timp.'},
  {id:'doar-dupa-paine',eps:['ep2','ep3'],p:12.6,cu:['andra'],t:'Doar după pâine',d:'Andra intră în magazin pentru un singur lucru.'},
