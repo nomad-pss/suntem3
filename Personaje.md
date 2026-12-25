@@ -37,3 +37,5 @@
 15. Singură acasă (1): panica și depresia (pisica; Andra și Andru la cumpărături)
 16. Singură acasă (2): resemnarea și petrecerea (pisica, cu motanii de la blocul 4)
 17. 37 cu 1 (amândoi, cu pisica; Andru răcește puțin)
+18. Ai simțit? (amândoi, cu pisica; cutremurele din 25 decembrie 2026)
+19. Aveți cash? (amândoi; Ajunul, când nu merge cardul)
