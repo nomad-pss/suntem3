@@ -1,0 +1,68 @@
+/* Episodul 17: 37 cu 1 (Andru răcește puțin; amândoi și pisica). Folosește ep2, ep3, andru, ep5 (box5), ep8, ep13 (aspirator, perie), ep14 (mitza, labuta). */
+DUR=25.6;
+CUT={dus:2.4,term:4.4,lupt:6.6,test:8.8,lum:13,frig:14.8,dor:16.6,mir:18.6,mir2:20,zi:21.6,trec:23.4};
+/* ---------- RECUZITĂ ---------- */
+function fular17(){P('M-134,160 Q0,250 134,160 L150,236 Q0,326 -150,236Z','#c2566b',8);for(const q of[-86,-30,30,86])P(`M${q},${208+12*(1-Math.abs(q)/90)} l${q*.06},58`,null,8,'#f3a6b4');}
+/* capul bolnavului: nas roșu, obraji aprinși, compresă pe frunte */
+function bolnav(o={}){if(o.fular!==0)fular17();andruHead({blush:'rgba(255,90,90,.6)',...o});E(0,80,25,20,'#ff5d4d',5);E(-7,73,7,5,'#ffc2b8',0);
+  if(o.muci){const q=.6+.4*sin(o.muci*3);P(`M12,94 q10,${16*q} 0,${26*q} q-10,${-10*q} 0,${-26*q}`,'#a8e0ff',4);}
+  if(o.compresa){R(-124,-138,248,74,24,'#cfeaff',7);P('M-90,-116 q40,14 84,2 M20,-92 q36,10 70,0',null,5,'#7fb2d8');}}
+function termometru(x,y,s,r,k){G(x,y,r,s,()=>{P('M-300,-46 L210,-46 Q256,-46 256,0 Q256,46 210,46 L-300,46 Q-330,46 -330,24 L-440,16 Q-462,0 -440,-16 L-330,-24 Q-330,-46 -300,-46Z','#fff',9);P('M-330,-24 L-440,-16 Q-462,0 -440,16 L-330,24Z','#b9c4d8',7);R(-250,-34,270,68,14,'#cfe6c4',6);txt(k>1?'39,2':'37,'+k,-115,4,62,{ol:0,f:'#26351f'});E(120,0,24,24,'#7fb2ff',6);});}
+function saorma(x,y,s,r=0,m=0){G(x,y,r,s,()=>{P('M-70,-130 C-80,-190 80,-190 70,-130 L62,60 L-62,60Z','#f0cf9a',8);if(!m)for(const[a,b,k]of[[-40,-160,'#59c27a'],[0,-172,'#d9344a'],[38,-160,'#fff3d0'],[-14,-150,'#a5633f'],[24,-142,'#59c27a']])E(a,b,22,16,k,5);else for(const[a,b]of[[-34,-150],[10,-158],[44,-146]])E(a,b,26,24,'#a5633f',5);
+  P('M-76,-50 L76,-50 L56,150 L-56,150Z','#dfe4ee',8);P('M-60,-20 l40,30 M10,-30 l40,44 M-40,50 l40,30 M10,60 l30,30',null,5,'#9aa0b4');});}
+function voal(x,y,s){G(x,y,0,s,()=>{P('M-150,20 C-176,-190 176,-190 150,20 Q100,60 60,34 Q0,66 -60,34 Q-100,60 -150,20Z','rgba(26,16,38,.28)',6);for(let i=0;i<5;i++)P(`M${-110+i*55},-110 L${-124+i*62},34`,null,3,'rgba(26,16,38,.55)');P('M-120,-96 Q0,-190 120,-96 Q0,-130 -120,-96Z','#1a1026',6);E(0,-140,20,20,'#1a1026',5);});}
+function stropi(x,y,k){if(k<=0||k>=1)return;c.save();c.globalAlpha=1-k*k;for(let i=0;i<22;i++){const a=-.55+i/21*1.1,d=eo(k)*(340+(i*97)%260);E(x+Math.cos(a)*d,y+sin(a)*d+k*k*90,8+i%4*4,8+i%4*4,'#cfeaff',4);}c.restore();}
+/* Andru pe canapea, cu mâna la frunte ca în tragedii */
+function patDeMoarte(t,o,ba=1){sofa();G(430,1090,-.12,1.02,()=>{G(0,40,0,.62,()=>R(-330,-270,660,460,90,'#fffaf5',10));andruBody();bolnav({compresa:!ba,...o});});blanket(1400);if(ba)withArm(BLUE,()=>{G(430,1090,-.12,1.02,()=>{arm(226,340,96,-86,190,-20);hand(80,-98,.4);});});}
+function lumanari(t,y=1690){table(y);for(const[x,s]of[[110,1],[270,.8],[960,1]]){candle(x,y-54,s,t+x);glow(x,y-150,230,.35,'255,190,100');}}
+function frigDeschis(x,y){R(x-190,y-620,380,1180,36,'#e8eef6',9);R(x-160,y-590,320,1110,20,'#fffbe0',7);for(const q of[-330,-60,210])P(`M${x-160},${y+q} l320,0`,null,8,'#b9d6e6');R(x-120,y-470,70,132,10,'#7fb2ff',6);E(x+60,y-376,62,42,RED,6);R(x-110,y-150,190,84,14,'#ffd04d',6);for(let i=0;i<4;i++)E(x-110+i*66,y+176,28,32,'#fbe6d0',6);P(`M${x+190},${y-600} L${x+330},${y-660} L${x+330},${y+610} L${x+190},${y+540}Z`,'#cfd8e6',9);}
+
+render=function(ctx,t){start(ctx);const C=CUT;
+  if(t<C.dus){const u=t,h=1.0,k=prog(u,h,h+.7),a=u>h,q=a&&u<h+.45;cam(1.02+u*.012+(q?.04*Math.exp(-(u-h)*8):0),540,1010,()=>{living(t,{notree:1});
+      G(330,1050,a?.16*Math.exp(-(u-h)*3):-.1*prog(u,.2,h),.95,()=>{picioare('#3b3550','#2b2438');andruBody();andruHead(q?{eye:['squeeze','squeeze'],mouth:'laugh'}:a?{eye:['tiny','tiny'],mouth:'wobble',browUp:18}:{eye:['closed','closed'],mouth:'o',browUp:20});if(a)E(0,80,20,16,'#ff8a7a',4);});
+      G(810,1110,a?.05*Math.exp(-(u-h)*3):0,.88,()=>{picioare();torso();head({eye:['open','open'],gx:-.8,mouth:a?'flat':'smile',wild:q?1:0,browUp:a?6:0});withArm(HOOD,()=>arm(-232,350,-110,430,-60,90));mug(-60,400,t);hand(-134,420);});
+      cat(560,1700,.75,{t,judge:a?1:.5,gx:-.7,gy:-.6});stropi(410,1140,k);if(a&&u<h+.8)G(560,760,-.1,back(prog(u,h,h+.14)),()=>txt('APCIU!',0,0,130,{f:'#cfeaff'}));});
+    caption(['Andru a strănutat.',{s:'O DATĂ.',f:YEL}],t,0,240,102);}
+  else if(t<C.term){const u=t-C.dus;shotCam(u,540,1030,1.04,()=>{living(t,{notree:1});patDeMoarte(t,{eye:['half','half'],gy:-.6,mouth:'wobble',brow:-1,browUp:8,muci:t});G(850,1190,0,.82,()=>{picioare();torso();head({eye:['open','open'],gx:-.8,mouth:'flat',browUp:10});});cat(560,1690,.75,{t,judge:1,gx:-.3,gy:-.6});});
+    caption(['Andru: „Andra,',{s:'m-am DUS.”',f:YEL}],t,C.dus+.06,250,116);}
+  else if(t<C.lupt){const u=t-C.term,b=u>.75,s=b?sin(u*60)*7*Math.exp(-(u-.75)*3):0;cam(1.03+u*.02,540+s,1000,()=>{const g=c.createRadialGradient(540,1000,100,540,1000,1300);g.addColorStop(0,b?'#ff7a5c':'#7f8fd0');g.addColorStop(1,b?'#8c1f3c':'#2c2a5c');c.fillStyle=g;c.fillRect(-400,-400,W+800,H+800);if(b){c.fillStyle='rgba(255,227,107,.16)';for(let i=0;i<14;i++){const a=i*PI/7+u*.4;c.beginPath();c.moveTo(540,820);c.lineTo(540+Math.cos(a)*2200,820+sin(a)*2200);c.lineTo(540+Math.cos(a+.2)*2200,820+sin(a+.2)*2200);c.fill();}}
+      G(480,1420,-.04,1.12,()=>{andruBody();bolnav(b?{eye:['tiny','tiny'],gy:-.9,mouth:'wow',browUp:26,brow:-.8,muci:t}:{eye:['open','open'],gy:-.8,mouth:'wobble',browUp:14});});termometru(560,900,1.12+(b?.1*Math.exp(-(u-.75)*5):0),-.06,b?1:0);G(0,0,0,1.12,()=>{withArm(BLUE,()=>arm(655,1600,775,850,150,130));hand(768,812,-.3);});});
+    caption(['Temperatura:',{s:'37 cu UNU.',f:YEL}],t,C.term+.06,250,122);}
+  else if(t<C.test){const u=t-C.lupt;shotCam(u,540,1050,1.05,()=>{living(t,{notree:1,night:1});patDeMoarte(t,{eye:['sleepy','sleepy'],gy:-.4,mouth:'wobble',brow:-1,browUp:8});G(840,1180,0,.8,()=>{torso();head({eye:['half','half'],gx:-.7,mouth:'flat',browUp:4});});grade(.55);cat(620,1530,.85,{t:t*.5,judge:1,gx:-.4});voal(620,1470,.9);lumanari(t);});
+    caption(['„Spune-i mamei',{s:'c-am LUPTAT.”',f:YEL}],t,C.lupt+.06,250,116);}
+  else if(t<C.lum){const u=t-C.test,k=prog(u,3.1,3.3);shotCam(u,540,1050,1.01,()=>{living(t,{notree:1,night:1});grade(.4);mitza(700,1500,1.35,{t:t*.6,judge:.8,gx:-.3,gy:-.7});G(700,1500,0,1.35,()=>G(0,-70,0,1,()=>{for(const d of[-1,1])E(d*62,-18,50,46,null,8,0,YEL);P('M-14,-18 q14,-10 28,0',null,8,YEL);}));G(215,1420,-.05,.72,()=>{andruBody();bolnav({eye:['half','half'],gx:.5,gy:-.7,mouth:'wobble',brow:-1,compresa:1});});lumanari(t,1740);
+      });box5(u,()=>{R(-370,-220,740,680,14,'#fffdf2',9);txt('TESTAMENT',0,-140,84,{ol:0,f:RED});P('M-300,-86 L300,-86',null,6,'#d8c9a0');[['Andrei:','lampa'],['Pisicii:','TOT restul'],['Mamei:','curajul meu']].forEach(([a,b],i)=>{if(u>.5+i*.75){txt(a,-310,-6+i*112,52,{ol:0,f:'#7a6a80',al:'left'});txt(b,310,-6+i*112,56,{ol:0,f:INK,al:'right'});}});txt('semnat, Andru (37,1)',-310,360,36,{ol:0,f:'#7a6a80',al:'left'});
+        if(k>0)G(235,350,-.25,lerp(2,1,k),()=>{E(0,20,40,31,RED,0);for(const[a,b]of[[-46,-14],[-17,-38],[17,-38],[46,-14]])E(a,b,14,18,RED,0);});});
+    if(u>2.8&&u<3.6)labuta(840,1500,lerp(840,790,prog(u,2.8,3.1)),lerp(1500,1030,sin(prog(u,2.8,3.5)*PI)),1.35);
+    caption(['Și-a făcut',{s:'TESTAMENTUL.',f:YEL}],t,C.test+.06,190,100);}
+  else if(t<C.frig){const u=t-C.lum,k=eo(prog(u,.1,.9));shotCam(u,480,1080,1.32,()=>{living(t,{notree:1,night:1});patDeMoarte(t,{eye:['open','open'],gx:.9,gy:-.4,mouth:'wow',browUp:22,brow:-.6},0);grade(.85);for(let i=0;i<6;i++){const a=2.3+i*.2;c.fillStyle=`rgba(255,250,215,${.13*k})`;c.beginPath();c.moveTo(1080,640);c.lineTo(1080+Math.cos(a)*1900,640+sin(a)*1900);c.lineTo(1080+Math.cos(a+.1)*1900,640+sin(a+.1)*1900);c.fill();}glow(1000,760,900,.95*k,'255,250,215');});
+    caption(['Andru: „Văd',{s:'o LUMINĂ…”',f:YEL}],t,C.lum+.06,250,118);}
+  else if(t<C.dor){const u=t-C.frig;shotCam(u,540,1040,1.02,()=>{living(t,{notree:1,night:1});grade(.6);glow(800,1000,850,.6,'255,250,215');frigDeschis(720,1080);glow(720,980,460,.45,'255,250,215');G(410,1090,0,.92,()=>{picioare();torso();head({eye:['half','half'],gx:-.8,mouth:'flat',browUp:6});withArm(HOOD,()=>arm(232,350,330,300,40,60));hand(340,290);});
+      G(60,1560,-.12,.72,()=>{bolnav({compresa:1,eye:['tiny','tiny'],gx:.9,gy:-.5,mouth:'o',browUp:14});});G(-330,300,0,1,()=>blanket(1420));cat(860,1710,.72,{t,judge:.4,gx:-.2,gy:-.9});});
+    caption(['Andra: „E',{s:'FRIGIDERUL.”',f:YEL}],t,C.frig+.06,250,118);}
+  else if(t<C.mir){const u=t-C.dor;shotCam(u,540,1040,1.08,()=>{living(t,{notree:1,night:1});sofa();G(430,1090,-.08,1.02,()=>{G(0,40,0,.62,()=>R(-330,-270,660,460,90,'#fffaf5',10));andruBody();bolnav({compresa:1,eye:['sleepy',u>.95?'open':'sleepy'],gx:.8,mouth:u>.95?'drool':'wobble',brow:-1,browUp:8});});blanket(1400);G(430,1090,-.08,1.02,()=>{withArm(BLUE,()=>arm(226,340,262,120+sin(u*30)*5,90,40));hand(262,96+sin(u*30)*5);R(250,4+sin(u*30)*5,26,86,13,SKIN,7);});G(850,1190,0,.82,()=>{torso();head({eye:['open','open'],gx:-.8,mouth:'flat',brow:-.3,browUp:4});});grade(.35);lumanari(t);});
+    caption(['„Ultima dorință:',{s:'o ȘAORMĂ.”',f:YEL}],t,C.dor+.06,250,112);}
+  else if(t<C.zi){const m=t>=C.mir2,u=t-(m?C.mir2:C.mir),b=Math.abs(sin(u*8))*-12;shotCam(u,540,1020,1.03,()=>{living(t,{notree:1});if(m){c.fillStyle='rgba(255,240,160,.35)';for(let i=0;i<12;i++){const a=i*PI/6+u*.5;c.beginPath();c.moveTo(340,1000);c.lineTo(340+Math.cos(a)*1500,1000+sin(a)*1500);c.lineTo(340+Math.cos(a+.22)*1500,1000+sin(a+.22)*1500);c.fill();}}
+      G(330,1050+b,0,.95,()=>{picioare('#3b3550','#2b2438');andruBody();andruHead(m?{eye:['closed','closed'],mouth:'laugh',browUp:12}:{eye:['happy','happy'],mouth:'proud'});withArm(BLUE,()=>{arm(232,350,206,190,90,50);if(m)arm(-232,350,-270,80,-70,30);});saorma(212,120,.9,.12,1);hand(204,170);if(m)hand(-270,56);});
+      G(815,1110,0,.88,()=>{picioare();torso();head({eye:m?['half','half']:['tiny','tiny'],gx:-.8,mouth:m?'flat':'o',browUp:m?4:20});});cat(580,1700,.75,{t,judge:m?1:.6,gx:-.7,gy:-.9});
+      for(let i=0;i<5;i++){const q=(u*1.3+i/5)%1;E(500+sin(i*4)*50,1190+q*460,7,6,'#c98f5f',4);}});
+    caption(m?['Andru: „E',{s:'un MIRACOL!”',f:YEL}]:['Andra: „Te-ai',{s:'VINDECAT?”',f:YEL}],t,m?C.mir2+.06:C.mir+.06,250,116);}
+  else{const z=t>=C.trec,u=t-(z?C.trec:C.zi),w=z?0:sin(u*8)*50;shotCam(u,540,1040,1.02,()=>{living(t,{notree:1});
+      G(770,1010,0,.9,()=>{R(-330,60,660,700,90,'#c2566b',8);R(-290,430,580,330,50,'#d96c80',8);andruBody();andruHead({eye:z?['closed','closed']:['open','open'],gx:-.8,mouth:z?'proud':'smile',browUp:z?10:4});withArm(BLUE,()=>{arm(-232,350,-110,440,-60,90);if(z)arm(232,350,190,150,90,40);else arm(232,350,120,440,60,90);});mug(0,420,t);hand(-90,430);if(z){hand(190,130);R(178,36,26,86,13,SKIN,7);}else hand(94,430,PI);});
+      G(300,1090,0,.95,()=>{picioare();torso();head({eye:z?['tiny','tiny']:['half','half'],gx:z?.9:0,mouth:z?'det':'wobble',brow:z?1.1:-.5,wild:1,bags:1,blush:'rgba(255,60,60,.75)'});E(0,80,24,19,'#ff5d4d',5);G(26,118,.5,.36,()=>termometru(330,0,1.25,0,2));withArm(HOOD,()=>arm(-222,350,-150+w*.3,540,-50,60));});
+      perie(130+w,1800,.06);hand(158+w*.9,1600);aspirator(500,1740,.72,{h:260});cat(870,1690,.75,{t,judge:1,gx:-.6,gy:-.3});if(!z)for(let i=0;i<3;i++){const q=(u+i/3)%1;c.globalAlpha=1-q;P(`M${200+i*90},${830-q*90} q18,-20 0,-40 t0,-40`,null,10,'#ff8a7a');c.globalAlpha=1;}});
+    caption(z?['„Acum știi prin',{s:'ce-am TRECUT.”',f:YEL}]:['A doua zi, Andra',{s:'are 39 cu DOI.',f:YEL}],t,z?C.trec+.06:C.zi+.06,250,108);}
+};
+score=function({a,env,raw,tone,noise,music,mid}){const C=CUT,or=[[60,64,67,72],[62,65,69,74],[64,67,71,76],[62,65,71,74]];
+  music(0,.95,116,1.4,or);tone(.35,300,.55,.2,'sine',520);noise(1,.45,1.1,2600,.5,700);tone(1,420,.25,.5,'sawtooth',120);for(let i=0;i<5;i++)tone(1.6+i*.14,i%2?900:1100,.025,.14,'square');
+  music(C.dus,C.term-.1,92,1.2,[[57,60,64,69],[53,57,60,65],[52,56,59,64]]);tone(C.dus+.3,392,1.2,.25,'triangle',196);
+  tone(C.term+.05,70,.7,.4,'sawtooth',72);for(let i=0;i<3;i++)tone(C.term+.3+i*.15,1800,.07,.25,'square');[51,54,57,63].forEach(n=>tone(C.term+.76,mid(n),1.2,.26,'sawtooth'));tone(C.term+.76,120,.5,.9,'sine',40);
+  /* marșul funebru de Chopin (domeniu public), la un sintetizator foarte trist */
+  {const M=[[58,1],[58,.75],[58,.25],[58,1],[61,.75],[60,.25],[60,.75],[58,.25],[58,.75],[57,.25],[58,1.25]],B=.56,e=RT(C.lum)-.1;let x=RT(C.lupt)+.05,b=0;for(let j=0;x<e-.1;j++){const[n,d]=M[j%M.length],L=Math.min(d*B*.95,e-x);raw.tone(x,mid(n),L,.3,'triangle');raw.tone(x,mid(n-12),L,.16,'sawtooth');x+=d*B;}for(let y=RT(C.lupt)+.05;y<e-.2;y+=B,b++){raw.tone(y,mid(b%2?42:34),B*.9,.3,'triangle');if(b%2===0)raw.tone(y,75,.25,.5,'sine',45);}}
+  for(let i=0;i<3;i++)noise(C.test+.5+i*.75,.25,.18,3800,1.5,2800);tone(C.test+3.12,150,.18,.9,'sine',50);noise(C.test+3.12,.08,.5,900,.8);
+  [72,76,79,84,88,91].forEach((n,i)=>tone(C.lum+.15+i*.1,mid(n),1.1,.12));for(const n of[60,64,67,72])tone(C.lum+.1,mid(n),1.6,.1,'sine');
+  tone(C.frig,98,1.7,.16,'sawtooth',100);noise(C.frig,.14,.5,400,.8,1200);tone(C.frig+.35,392,.25,.28,'sawtooth',370);tone(C.frig+.65,349,.6,.28,'sawtooth',262);
+  music(C.dor,C.dor+.95,84,1.1,[[57,60,64,69],[53,57,60,65]]);tone(C.dor+.98,784,.12,.25,'triangle');tone(C.dor+1.1,1047,.4,.25,'triangle');
+  music(C.mir,C.zi-.05,128,1.5,or);for(let i=0;i<5;i++)noise(C.mir+.15+i*.25,.09,.3,1800,.8,900);[72,76,79,84,88].forEach((n,i)=>tone(C.mir2+.08+i*.06,mid(n),.5,.17));
+  music(C.zi,DUR-.75,108,1.1,or);{const e=RT(C.trec);for(let q=RT(C.zi);q<e;q+=.05)raw.tone(q,118+((q*20)%3),.06,.07,'sawtooth');}tone(C.trec,120,.5,.2,'sawtooth',45);for(let i=0;i<4;i++)tone(C.zi+.3+i*.12,1800,.05,.15,'square');miau(a,env,DUR-.75,430,520,300,.45);
+  for(const k of['dus','lupt','test','dor','mir','zi'])noise(C[k]-.06,.2,.35,900,.8,4200);};

@@ -12,6 +12,7 @@
 - Foarte atașat de pisică.
 - Timid, dar amuzant și sociabil.
 - Tăcut, până se enervează. Uneori îl enervează orice.
+- Când răcește puțin, exagerează: la 37,1 își face testamentul.
 - Aspect (aprobat): păr închis, ciufulit, barbă scurtă, hanorac albastru; iarna, geacă verde.
 
 ## Pisica
@@ -35,3 +36,4 @@
 14. Aspiratorul (amândoi; Andru la Smart Bazar Pitești, la Andreea și Bogdan)
 15. Singură acasă (1): panica și depresia (pisica; Andra și Andru la cumpărături)
 16. Singură acasă (2): resemnarea și petrecerea (pisica, cu motanii de la blocul 4)
+17. 37 cu 1 (amândoi, cu pisica; Andru răcește puțin)
