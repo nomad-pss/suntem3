@@ -1,26 +1,27 @@
 // Construiește ../index.html din episoadele din ../film:  node build.js
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const F=n=>fs.readFileSync(path.join(__dirname,'../film',n+'.js'),'utf8');
+// Ordinea e cronologică în poveste (când se petrece), nu ordinea în care au fost făcute episoadele.
 const EP=[
  {id:'suntem-3',eps:['ep2','ep3','andru','ep8','ep13','ep14','ep16'],p:20,cu:['amandoi','pisica'],nou:'2026-12-23',t:'Suntem 3',d:'Genericul, ca la serialele de altădată. Toți se întorc spre cameră. Aproape toți.'},
  {id:'azi-ma-culc-devreme',eps:[],p:11.9,cu:['andra'],t:'Azi mă culc devreme',d:'E 23:00, iar Andra e în pat. Apoi vibrează telefonul.'},
- {id:'cadourile-de-craciun',eps:['ep2'],p:8.6,cu:['andra','craciun'],t:'Cadourile de Crăciun',d:'Anul ăsta Andra ia cadourile din timp. Are timp. Are destul timp.'},
  {id:'doar-dupa-paine',eps:['ep2','ep3'],p:12.6,cu:['andra'],t:'Doar după pâine',d:'Andra intră în magazin pentru un singur lucru.'},
  {id:'el-e-andru',eps:['ep2','ep3','andru','ep4'],p:13.4,cu:['amandoi'],t:'El e Andru',d:'Andru are un plan, o listă și un buget. Andra a văzut o lampă ciupercuță.'},
  {id:'andru-e-calm',eps:['ep2','ep3','andru','ep5'],p:11.5,cu:['andru'],t:'Andru e calm',d:'A picat netul, USB-ul nu intră și cineva a lăsat o linguriță.'},
- {id:'alerta-extrema',eps:['ep2','ep3','andru','ep8','ep12'],p:11,cu:['amandoi','pisica'],nou:'2026-12-17',t:'Alertă extremă',d:'Marți seara sună telefoanele. Andru știe ce e de făcut. Andra salvează lampa.'},
- {id:'andru-la-petrecerea-firmei',eps:['ep2','ep3','andru','ep6'],p:11.6,cu:['andru'],t:'Andru la petrecerea firmei',d:'Stă o oră, lângă mâncare, și pleacă. Acesta e planul.'},
  {id:'nu-sunt-nervos',eps:['ep2','ep3','andru','ep5','ep7'],p:1.8,cu:['amandoi'],t:'Nu sunt nervos',d:'Andra îl întreabă pe Andru ce are. Andru n-are nimic.'},
  {id:'andra-are-un-sistem',eps:['ep2','ep3','andru','ep8'],p:5.6,cu:['andra'],t:'Andra are un sistem',d:'Fiecare lucru din casă are locul lui. Mai puțin cheile.'},
- {id:'bradul-si-pisica',eps:['ep2','ep3','andru','ep9'],p:14,cu:['amandoi','craciun'],t:'Bradul și pisica',d:'Bradul e perfect, cu 10 cm între globuri. Pisica îl găsește interesant.'},
- {id:'suntem-doar-doi',eps:['ep2','ep3','andru','ep8','ep10'],p:5.2,cu:['amandoi','craciun'],t:'Suntem doar doi',d:'Masa de Crăciun e doar pentru doi, așa că Andra face puțin.'},
- {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'},
+ {id:'andru-la-petrecerea-firmei',eps:['ep2','ep3','andru','ep6'],p:11.6,cu:['andru'],t:'Andru la petrecerea firmei',d:'Stă o oră, lângă mâncare, și pleacă. Acesta e planul.'},
+ {id:'alerta-extrema',eps:['ep2','ep3','andru','ep8','ep12'],p:11,cu:['amandoi','pisica'],nou:'2026-12-17',t:'Alertă extremă',d:'Marți seara sună telefoanele. Andru știe ce e de făcut. Andra salvează lampa.'},
  {id:'aspiratorul',eps:['ep2','ep3','andru','ep8','ep13'],p:9,cu:['amandoi','pisica'],nou:'2026-12-18',t:'Aspiratorul',d:'Aspiratorul face PUF. Andru îl repară. Apoi merge la Smart Bazar.'},
+ {id:'bradul-si-pisica',eps:['ep2','ep3','andru','ep9'],p:14,cu:['amandoi','craciun'],t:'Bradul și pisica',d:'Bradul e perfect, cu 10 cm între globuri. Pisica îl găsește interesant.'},
  {id:'singura-acasa-1',eps:['ep2','ep3','andru','ep8','ep14'],p:14.6,cu:['pisica','craciun'],nou:'2026-12-23',t:'Singură acasă (1)',d:'Andra și Andru pleacă la cumpărături pentru o oră. A trecut o oră și un minut.'},
  {id:'singura-acasa-2',eps:['ep2','ep3','andru','ep8','ep13','ep14','ep15'],p:9,cu:['pisica','craciun'],nou:'2026-12-23',t:'Singură acasă (2)',d:'Pisica s-a resemnat. Acum are casa liberă, un telefon și mulți prieteni.'},
- {id:'37-cu-1',eps:['ep2','ep3','andru','ep5','ep8','ep13','ep14','ep17'],p:5.9,cu:['amandoi','pisica'],nou:'2026-12-26',t:'37 cu 1',d:'Andru a strănutat o dată. Urmează testamentul.'},
+ {id:'aveti-cash',eps:['ep2','ep3','andru','ep6','ep8','ep19'],p:14.2,cu:['amandoi','craciun'],nou:'2026-12-26',t:'Aveți cash?',d:'E Ajunul, coșul e plin și nu merge cardul. Andru așteaptă ziua asta de 7 ani.'},
+ {id:'cadourile-de-craciun',eps:['ep2'],p:8.6,cu:['andra','craciun'],t:'Cadourile de Crăciun',d:'Anul ăsta Andra ia cadourile din timp. Are timp. Are destul timp.'},
+ {id:'suntem-doar-doi',eps:['ep2','ep3','andru','ep8','ep10'],p:5.2,cu:['amandoi','craciun'],t:'Suntem doar doi',d:'Masa de Crăciun e doar pentru doi, așa că Andra face puțin.'},
  {id:'ai-simtit',eps:['ep2','ep3','andru','ep8','ep12','ep18'],p:15,cu:['amandoi','pisica'],nou:'2026-12-26',t:'Ai simțit?',d:'Se mișcă lustra. Andra anunță 14 grupuri. Andru așteaptă datele oficiale.'},
- {id:'aveti-cash',eps:['ep2','ep3','andru','ep6','ep8','ep19'],p:14.2,cu:['amandoi','craciun'],nou:'2026-12-26',t:'Aveți cash?',d:'E Ajunul, coșul e plin și nu merge cardul. Andru așteaptă ziua asta de 7 ani.'}];
+ {id:'37-cu-1',eps:['ep2','ep3','andru','ep5','ep8','ep13','ep14','ep17'],p:5.9,cu:['amandoi','pisica'],nou:'2026-12-26',t:'37 cu 1',d:'Andru a strănutat o dată. Urmează testamentul.'},
+ {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
 const fnt=s=>s.replaceAll('"Segoe UI Black","Segoe UI"','"Segoe UI Black","Nunito","Segoe UI",sans-serif');
 const scene=fnt(F('scene')),ritm=F('ritm'),audio=F('export').split('/* MP4 minimal')[0];
 const harta=e=>{ // ritmul de citire, calculat o dată aici

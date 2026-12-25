@@ -25,5 +25,5 @@ Videoclipurile exportate apar în folderul principal și nu intră în Git.
 
 1. Adaugă `film/epN.js`.
 2. Adaugă-l în lista din `film/exporta.sh` și în `Personaje.md`.
-3. Adaugă un rând în `EP` din `colectie/build.js`, în ordinea în care vrei să apară, cu `nou:'AAAA-LL-ZZ'` (data apariției). Data pune eticheta „Nou” și intră în RSS. Numărul de povești se actualizează singur.
+3. Adaugă un rând în `EP` din `colectie/build.js`, la locul lui în cronologia poveștii, cu `nou:'AAAA-LL-ZZ'` (data apariției). Data pune eticheta „Nou” și intră în RSS. Numărul de povești se actualizează singur.
 4. Rulează `node colectie/build.js`, apoi fă commit și push. Site-ul și fluxul RSS se actualizează în câteva minute.
