@@ -19,7 +19,7 @@ const EP=[
  {id:'aveti-cash',eps:['ep2','ep3','andru','ep6','ep8','ep19'],p:14.2,cu:['amandoi','craciun'],nou:'2026-12-26',t:'Aveți cash?',d:'E Ajunul, coșul e plin și nu merge cardul. Andru așteaptă ziua asta de 7 ani.'},
  {id:'cadourile-de-craciun',eps:['ep2'],p:8.6,cu:['andra','craciun'],t:'Cadourile de Crăciun',d:'Anul ăsta Andra ia cadourile din timp. Are timp. Are destul timp.'},
  {id:'suntem-doar-doi',eps:['ep2','ep3','andru','ep8','ep10'],p:5.2,cu:['amandoi','craciun'],t:'Suntem doar doi',d:'Masa de Crăciun e doar pentru doi, așa că Andra face puțin.'},
- {id:'ai-simtit',eps:['ep2','ep3','andru','ep8','ep12','ep18'],p:15,cu:['amandoi','pisica'],nou:'2026-12-26',t:'Ai simțit?',d:'Se mișcă lustra. Andra anunță 14 grupuri. Andru așteaptă datele oficiale.'},
+ {id:'ai-simtit',eps:['ep2','ep3','andru','ep8','ep12','ep18'],p:13.6,y:740,cu:['amandoi','pisica'],nou:'2026-12-26',t:'Ai simțit?',d:'Se mișcă lustra. Andra anunță 14 grupuri. Andru așteaptă datele oficiale.'},
  {id:'37-cu-1',eps:['ep2','ep3','andru','ep5','ep8','ep13','ep14','ep17'],p:5.9,cu:['amandoi','pisica'],nou:'2026-12-26',t:'37 cu 1',d:'Andru a strănutat o dată. Urmează testamentul.'},
  {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
 const fnt=s=>s.replaceAll('"Segoe UI Black","Segoe UI"','"Segoe UI Black","Nunito","Segoe UI",sans-serif');
