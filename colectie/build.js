@@ -21,6 +21,7 @@ const EP=[
  {id:'suntem-doar-doi',eps:['ep2','ep3','andru','ep8','ep10'],p:5.2,cu:['amandoi','craciun'],t:'Suntem doar doi',d:'Masa de Crăciun e doar pentru doi, așa că Andra face puțin.'},
  {id:'ai-simtit',eps:['ep2','ep3','andru','ep8','ep12','viu','ep18'],p:13.6,y:740,cu:['amandoi','pisica'],nou:'2026-12-26',t:'Ai simțit?',d:'Se mișcă lustra. Andra anunță 14 grupuri. Andru așteaptă datele oficiale.'},
  {id:'37-cu-1',eps:['ep2','ep3','andru','ep5','ep8','ep13','ep14','ep17'],p:5.9,cu:['amandoi','pisica'],nou:'2026-12-26',t:'37 cu 1',d:'Andru a strănutat o dată. Urmează testamentul.'},
+ {id:'returul',eps:['ep2','ep3','andru','ep6','ep8','viu','ep20'],p:23.6,cu:['amandoi','pisica','craciun'],nou:'2026-12-28',t:'Returul',d:'Andra returnează puloverul primit de la Andru. Apoi vede reducerile de după Crăciun.'},
  {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
 const fnt=s=>s.replaceAll('"Segoe UI Black","Segoe UI"','"Segoe UI Black","Nunito","Segoe UI",sans-serif');
 const scene=fnt(F('scene')),ritm=F('ritm'),audio=F('export').split('/* MP4 minimal')[0];
@@ -36,9 +37,9 @@ const HERO=`hero(x,t,m){c=x;ARM=HOOD;const bl=t%3.7<.13,b2=(t+1.6)%4.3<.13;
   pisoi(x,t){c=x;ARM=HOOD;cat(230,250,.95,{t:t*.8,judge:.55+.15*sin(t*1.3),gx:sin(t*.9)*.5,gy:-.6,rot:sin(t*1.1)*.06});},`;
 let tot=0;const parts=EP.map((e,i)=>{const{h,r}=harta(e);tot+=r;e.s=Math.round(r);console.log(String(i+1).padStart(2),e.t,r.toFixed(1)+' s');
   return`S.push(function(){${scene}\n${ritm.split('function faRitm')[0]}\n${audio}\n${e.eps.map(x=>fnt(F(x))).join('\n')}\nHARTA=${JSON.stringify(h)};return{${e.id==='bradul-si-pisica'?HERO:''}draw:(x,y)=>render(x,Math.min(ST(y),DUR-.001)),still:(x,t)=>render(x,t),len:RT(DUR),audio:()=>makeAudio()};});`;});
-const SITE='https://suntem3.run.place/',NR=['','o','două','trei','patru','cinci','șase','șapte','opt','nouă','zece','unsprezece','douăsprezece','treisprezece','paisprezece','cincisprezece','șaisprezece','șaptesprezece','optsprezece','nouăsprezece','douăzeci'];
+const SITE='https://suntem3.run.place/',NR=['','o','două','trei','patru','cinci','șase','șapte','opt','nouă','zece','unsprezece','douăsprezece','treisprezece','paisprezece','cincisprezece','șaisprezece','șaptesprezece','optsprezece','nouăsprezece','douăzeci de'];
 for(const e of EP)e.data=e.nou||'2026-12-16';
-const meta=EP.map(({eps,...m})=>m),nr=NR[EP.length]||String(EP.length),Nr=nr[0].toUpperCase()+nr.slice(1);
+const meta=EP.map(({eps,...m})=>m),nr=NR[EP.length]||EP.length+' de',Nr=nr[0].toUpperCase()+nr.slice(1);
 const x=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),zi=d=>new Date(d+'T09:00:00+02:00').toUTCString();
 const noi=[...EP].sort((a,b)=>b.data.localeCompare(a.data));
 fs.writeFileSync(path.join(__dirname,'../feed.xml'),`<?xml version="1.0" encoding="utf-8"?>

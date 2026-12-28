@@ -23,6 +23,8 @@ function led(str,x,y,h,col){const w=h*.52,g=h*.2,th=h*.13;let tot=0;for(const ch
     c.strokeStyle=col;for(const s of SEG[ch]){const q=S[s];c.beginPath();c.moveTo(px+q[0],lerp(t,b,q[1]));c.lineTo(px+q[2],lerp(t,b,q[3]));c.stroke();}px+=w+g;}}
 
 /* ---------- HEAD ---------- */
+/* cât e de deformată gura: lățime, înălțime, înclinare (o schimbă viu.js) */
+let GURA=[1,1,0];
 function eye(x,y,o,side){const k=o.eye[side],gx=(o.gx||0)*12,gy=(o.gy||0)*12;
   if(k==='closed'){P(`M${x-36},${y} Q${x},${y+34} ${x+36},${y}`,null,9);P(`M${side?x+34:x-34},${y+3} l${side?12:-12},10`,null,7);return;}
   if(k==='happy'){P(`M${x-36},${y+12} Q${x},${y-38} ${x+36},${y+12}`,null,10);return;}
@@ -51,7 +53,7 @@ function head(o){const hair=o.hair||HAIR,skin=o.skin||SKIN,wild=o.wild||0,st=o.s
   const bt=o.brow||0,by=-46-(o.browUp||0);
   P(`M-96,${by-bt*14} Q-62,${by-16} -30,${by+bt*14}`,null,10,st==='bun'?'#4a2823':INK);P(`M96,${by-bt*14} Q62,${by-16} 30,${by+bt*14}`,null,10,st==='bun'?'#4a2823':INK);
   P('M-4,76 q8,8 12,-1',null,5,'#c98268');
-  const m=o.mouth||'smile';
+  const m=o.mouth||'smile';G(0,118,GURA[2],[GURA[0],GURA[1]],()=>{c.translate(0,-118);
   if(m==='smile')P('M-34,104 Q0,136 34,104',null,8);
   if(m==='proud')P('M-40,102 Q-4,136 42,94 q8,-2 9,6',null,8);
   if(m==='laugh'){P('M-44,98 Q0,90 44,98 Q36,152 0,152 Q-36,152 -44,98Z','#8c2c3c');P('M-22,140 Q0,122 22,140 Q0,152 -22,140Z','#ff8d8d',0);}
@@ -60,7 +62,7 @@ function head(o){const hair=o.hair||HAIR,skin=o.skin||SKIN,wild=o.wild||0,st=o.s
   if(m==='wow')E(0,118,11,12,'#8c2c3c',6);
   if(m==='wobble')P('M-42,120 q10,-16 21,0 t21,0 t21,0 t21,0',null,8);
   if(m==='det')P('M-30,120 Q0,102 30,120',null,9);
-  if(m==='drool'){P('M-22,114 Q0,104 22,114 Q0,136 -22,114Z','#8c2c3c');P('M20,118 q10,26 0,34 q-10,-8 0,-34','#a8e0ff',4);}
+  if(m==='drool'){P('M-22,114 Q0,104 22,114 Q0,136 -22,114Z','#8c2c3c');P('M20,118 q10,26 0,34 q-10,-8 0,-34','#a8e0ff',4);}});
   if(st==='bun'){P('M-160,10 C-182,-198 182,-198 160,10 C150,-46 132,-82 104,-106 C92,-74 62,-58 22,-54 C42,-76 50,-94 47,-112 C8,-70 -58,-46 -108,-54 C-134,-42 -150,-20 -160,10Z',hair);
     P('M-112,-112 Q-60,-152 10,-150',null,9,'rgba(255,205,170,.45)');}
   else if(st==='short')P('M-152,-10 C-170,-190 170,-190 152,-10 C140,-70 110,-92 70,-92 C20,-84 -60,-84 -110,-84 C-136,-66 -146,-40 -152,-10Z',hair);

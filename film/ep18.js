@@ -2,7 +2,7 @@
    Folosește ep2, ep3, andru, ep8, ep12 (sufragerie), viu (clipit, respirat, gura). */
 DUR=21.6;
 CUT={ce:2.2,grup:4,date:7.4,mama:10,iar:12,pis:14,noapte:16.2,fin:18.6};
-REPLICI=[['andra',.6,'intreaba',.75,{tare:1.15}],['andru',CUT.ce+.2,'nedumerit',.8,{plin:1}],['andru',CUT.date+.2,'explica',1.9],['mama',CUT.mama+.45,'intreaba',1.1],['andra',CUT.iar+.08,'speriat',1.2,{tare:1.1}],['andru',CUT.pis+.3,'linistit',.95],['andra',CUT.fin+.3,'intreaba',.8,{tare:1.25}]];
+REPLICI=[['andra',.6,.75],['andru',CUT.ce+.2,.8],['andru',CUT.date+.2,1.9],['mama',CUT.mama+.45,1.1],['andra',CUT.iar+.08,1.2],['andru',CUT.pis+.3,.95],['andra',CUT.fin+.3,.8]];
 /* ---------- RECUZITĂ ---------- */
 /* lustra atârnă din tavan; a = unghiul, f = ce mai stă pe ea */
 function lustra(x,a,f,on=1){G(x,-200,a,1,()=>{P('M0,0 L0,770',null,18,INK);P('M0,0 L0,770',null,8,AURIU);if(f)f();R(-34,744,68,46,16,AURIU);P('M-190,860 Q-190,780 0,780 Q190,780 190,860',null,26,INK);P('M-190,860 Q-190,780 0,780 Q190,780 190,860',null,13,AURIU);for(const q of[-190,0,190]){P(`M${q},${q?850:784} l0,${q?14:80}`,null,18,INK);P(`M${q-62},930 Q${q-50},860 ${q},858 Q${q+50},860 ${q+62},930Z`,'#fff3d0',7);E(q,936,24,16,on?YEL:'#b9b3a0',5);if(on)glow(q,940,150,.35,'255,225,140');}});}
