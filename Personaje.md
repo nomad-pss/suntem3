@@ -57,5 +57,6 @@
 33. Blugii (toți trei, cu vecina; blugii din liceu)
 34. Ce facem de Revelion? (toți trei, cu vecina și grupul; 14 invitați)
 35. La loc sigur (amândoi; rezoluțiile Andrei, 1–2 ianuarie)
-36. Cutia (toți trei; 14–28 decembrie)
-37. Revelion pe front (pisica, cu amândoi)
+36. Abonamentul (amândoi, cu antrenorul; sala, ianuarie)
+37. Cutia (toți trei; 14–28 decembrie)
+38. Revelion pe front (pisica, cu amândoi)
