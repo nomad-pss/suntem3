@@ -36,6 +36,7 @@ const EP=[
  {id:'100-de-sarmale',eps:['ep2','ep3','andru','ep10','viu','ep28','ep32','ep33'],p:17,cu:['amandoi','pisica'],nou:'2026-12-29',t:'100 de sarmale',d:'Sarmalele de Crăciun nu se mai termină. Andru a calculat și cât mai durează.'},
  {id:'caserolele-mamei',eps:['ep2','ep3','andru','ep10','viu','ep28','ep32','ep33','ep34'],p:14.4,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Caserolele mamei',d:'Mama își vrea caserolele înapoi. Sunt 47, iar una e ocupată.'},
  {id:'blugii',eps:['ep2','ep3','andru','viu','ep26','ep32','ep36'],p:10.6,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Blugii',d:'Andra vrea să intre în blugii ei preferați. Nasturele are altă părere.'},
+ {id:'grupul',eps:['ep2','ep3','andru','viu','ep26','ep37'],p:39.6,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Ce facem de Revelion?',d:'Vor să stea liniștiți acasă. Grupul înțelege că petrecerea e la ei.'},
  {id:'cutia',eps:['ep2','ep3','andru','ep8','viu','ep21'],p:24.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Cutia',d:'Andra ia un pat nou pentru pisică. Pisica preferă cutia, iar patul se returnează doar în ea.'},
  {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
 const fnt=s=>s.replaceAll('"Segoe UI Black","Segoe UI"','"Segoe UI Black","Nunito","Segoe UI",sans-serif');
