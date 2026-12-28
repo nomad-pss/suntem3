@@ -31,6 +31,7 @@ const EP=[
  {id:'stinge-lumina',eps:['ep2','ep3','andru','viu','ep28'],p:24.5,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Stinge lumina',d:'Se scumpește curentul, așa că Andru stinge tot. Factura vine oricum uriașă.'},
  {id:'ca-la-restaurant',eps:['ep2','ep3','andru','viu','ep29'],p:14.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Ca la restaurant',d:'Revelionul la restaurant e scump, iar acasă e gratis. Până vine nota.'},
  {id:'politia-blocului',eps:['ep2','ep3','andru','viu','ep26','ep30'],p:4.8,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Poliția blocului',d:'Pisica dă amendă pentru orice zgomot. Până vede o vază.'},
+ {id:'vine-in-5-minute',eps:['ep2','ep3','andru','viu','ep26','ep31'],p:11.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Vine în 5 minute',d:'Andru așteaptă autobuzul. Atât de mult, încât bunica îi pune morcov.'},
  {id:'cutia',eps:['ep2','ep3','andru','ep8','viu','ep21'],p:24.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Cutia',d:'Andra ia un pat nou pentru pisică. Pisica preferă cutia, iar patul se returnează doar în ea.'},
  {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
 const fnt=s=>s.replaceAll('"Segoe UI Black","Segoe UI"','"Segoe UI Black","Nunito","Segoe UI",sans-serif');
