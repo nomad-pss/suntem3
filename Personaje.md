@@ -54,6 +54,5 @@
 30. Planul (toți trei; pisica vrea rochia neagră)
 31. 100 de sarmale (toți trei, cu mama Andrei; ce rămâne după Crăciun)
 32. Caserolele mamei (toți trei, cu mama Andrei; 47 de caserole)
-33. Ce zi e azi? (toți trei, cu vecinii; marți, 29 decembrie)
-34. Cutia (toți trei; 14–28 decembrie)
-35. Revelion pe front (pisica, cu amândoi)
+33. Cutia (toți trei; 14–28 decembrie)
+34. Revelion pe front (pisica, cu amândoi)
