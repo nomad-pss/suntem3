@@ -21,6 +21,7 @@ const EP=[
  {id:'suntem-doar-doi',eps:['ep2','ep3','andru','ep8','ep10'],p:5.2,cu:['amandoi','craciun'],t:'Suntem doar doi',d:'Masa de Crăciun e doar pentru doi, așa că Andra face puțin.'},
  {id:'ai-simtit',eps:['ep2','ep3','andru','ep8','ep12','viu','ep18'],p:13.6,y:740,cu:['amandoi','pisica'],nou:'2026-12-26',t:'Ai simțit?',d:'Se mișcă lustra. Andra anunță 14 grupuri. Andru așteaptă datele oficiale.'},
  {id:'37-cu-1',eps:['ep2','ep3','andru','ep5','ep8','ep13','ep14','ep17'],p:5.9,cu:['amandoi','pisica'],nou:'2026-12-26',t:'37 cu 1',d:'Andru a strănutat o dată. Urmează testamentul.'},
+ {id:'5-minute',eps:['ep2','ep3','andru','viu','ep22'],p:17.5,cu:['amandoi','pisica'],nou:'2026-12-28',t:'5 minute',d:'Întoarcerea de la munte, pe DN1. Au plecat devreme, ca toată lumea.'},
  {id:'returul',eps:['ep2','ep3','andru','ep6','ep8','viu','ep20'],p:23.6,cu:['amandoi','pisica','craciun'],nou:'2026-12-28',t:'Returul',d:'Andra returnează puloverul primit de la Andru. Apoi vede reducerile de după Crăciun.'},
  {id:'cutia',eps:['ep2','ep3','andru','ep8','viu','ep21'],p:24.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Cutia',d:'Andra ia un pat nou pentru pisică. Pisica preferă cutia, iar patul se returnează doar în ea.'},
  {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
