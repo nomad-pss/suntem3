@@ -48,5 +48,6 @@
 24. Returul (amândoi, cu pisica; 27 decembrie)
 25. Milionarii (toți trei; Loto, 28–31 decembrie)
 26. Stinge lumina (toți trei; scumpirea curentului de la 1 ianuarie)
-27. Cutia (toți trei; 14–28 decembrie)
-28. Revelion pe front (pisica, cu amândoi)
+27. Ca la restaurant (toți trei; Revelionul scump, rămân acasă)
+28. Cutia (toți trei; 14–28 decembrie)
+29. Revelion pe front (pisica, cu amândoi)
