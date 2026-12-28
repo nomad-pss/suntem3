@@ -6,6 +6,7 @@ Povești animate scurte, în română, desenate și animate din cod. Nu folosesc
 - `feed.xml`: fluxul RSS, generat odată cu pagina. Butonul „Abonează-te” e deocamdată inactiv și arată doar pisica cu „În curând…”.
 - `Povesti-animate.html`: trimite la `index.html`, pentru linkurile vechi.
 - `film/`: personajele, episoadele, sunetul și exportul video.
+- `film/viu.js`: clipitul, respirația și gura care se mișcă. Se pune în listă imediat înaintea episodului.
 - `colectie/`: șablonul paginii (`pagina.html`) și scriptul care o construiește (`build.js`).
 - `Personaje.md`: descrierea personajelor și lista episoadelor.
 
