@@ -7,7 +7,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,43,41,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}

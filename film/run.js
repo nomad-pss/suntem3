@@ -20,6 +20,6 @@ const s=http.createServer((q,r)=>{
   if(q.method==='POST'){const p=[];q.on('data',d=>p.push(d)).on('end',()=>{const d=Buffer.concat(p);r.end();if(q.url==='/save'){fs.writeFileSync(out,d);console.log('salvat',out,(d.length/1e6).toFixed(1)+' MB');done(0);}else{console.log(q.url,d.toString());if(q.url==='/fail')done(1);}});return;}
   if(q.url==='/'){r.setHeader('content-type','text/html');return r.end(page);}
   if(q.url==='/in.mp4'){const d=fs.readFileSync(a),m=/bytes=(\d+)-(\d*)/.exec(q.headers.range||'');r.setHeader('content-type','video/mp4');r.setHeader('accept-ranges','bytes');if(m){const x=+m[1],y=m[2]?+m[2]:d.length-1;r.writeHead(206,{'content-range':`bytes ${x}-${y}/${d.length}`});return r.end(d.subarray(x,y+1));}return r.end(d);}
-  const f=/^\/(scene|ritm|export|andru|viu|ep\d+)\.js$/.test(q.url)&&q.url.slice(1);if(f){r.setHeader('content-type','text/javascript');return r.end(fs.readFileSync(path.join(__dirname,f)));}
+  const f=/^\/(scene|ritm|export|andru|viu|ochi|ep\d+)\.js$/.test(q.url)&&q.url.slice(1);if(f){r.setHeader('content-type','text/javascript');return r.end(fs.readFileSync(path.join(__dirname,f)));}
   r.statusCode=404;r.end();});
 s.listen(0,'127.0.0.1',()=>{ch=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--no-first-run','--mute-audio','--user-data-dir='+prof,`http://127.0.0.1:${s.address().port}/`],{stdio:'ignore'});setTimeout(()=>{console.log('timeout');done(2);},+process.env.TMO||100000);});
