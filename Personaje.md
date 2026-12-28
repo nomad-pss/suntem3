@@ -53,5 +53,6 @@
 29. Vine în 5 minute (toți trei; autobuze cu program redus)
 30. Planul (toți trei; pisica vrea rochia neagră)
 31. 100 de sarmale (toți trei, cu mama Andrei; ce rămâne după Crăciun)
-32. Cutia (toți trei; 14–28 decembrie)
-33. Revelion pe front (pisica, cu amândoi)
+32. Caserolele mamei (toți trei, cu mama Andrei; 47 de caserole)
+33. Cutia (toți trei; 14–28 decembrie)
+34. Revelion pe front (pisica, cu amândoi)
