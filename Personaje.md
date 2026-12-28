@@ -46,5 +46,6 @@
 22. 5 minute (toți trei; întoarcerea de la munte, pe DN1)
 23. 50 de metri (toți trei; polei până la magazin)
 24. Returul (amândoi, cu pisica; 27 decembrie)
-25. Cutia (toți trei; 14–28 decembrie)
-26. Revelion pe front (pisica, cu amândoi)
+25. Milionarii (toți trei; Loto, 28–31 decembrie)
+26. Cutia (toți trei; 14–28 decembrie)
+27. Revelion pe front (pisica, cu amândoi)
