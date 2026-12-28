@@ -41,4 +41,5 @@
 17. Ai simțit? (amândoi, cu pisica; cutremurele din 25 decembrie 2026)
 18. 37 cu 1 (amândoi, cu pisica; Andru răcește puțin)
 19. Returul (amândoi, cu pisica; 27 decembrie)
-20. Revelion pe front (pisica, cu amândoi)
+20. Cutia (toți trei; 14–28 decembrie)
+21. Revelion pe front (pisica, cu amândoi)
