@@ -56,5 +56,6 @@
 32. Caserolele mamei (toți trei, cu mama Andrei; 47 de caserole)
 33. Blugii (toți trei, cu vecina; blugii din liceu)
 34. Ce facem de Revelion? (toți trei, cu vecina și grupul; 14 invitați)
-35. Cutia (toți trei; 14–28 decembrie)
-36. Revelion pe front (pisica, cu amândoi)
+35. La loc sigur (amândoi; rezoluțiile Andrei, 1–2 ianuarie)
+36. Cutia (toți trei; 14–28 decembrie)
+37. Revelion pe front (pisica, cu amândoi)
