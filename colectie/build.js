@@ -25,6 +25,7 @@ const EP=[
  {id:'regina-partiei',eps:['ep2','ep3','andru','ep8','viu','ep22','ep24'],p:1.5,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Regina pârtiei',d:'Andra are tot echipamentul de schi. Andru numără coborârile.'},
  {id:'un-loc-de-parcare',eps:['ep2','ep3','andru','ep8','viu','ep22','ep23','ep24','ep25'],p:6.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Un loc de parcare',d:'O zi la Poiana Brașov. Mai exact, în parcare.'},
  {id:'5-minute',eps:['ep2','ep3','andru','viu','ep22'],p:17.5,cu:['amandoi','pisica'],nou:'2026-12-28',t:'5 minute',d:'Întoarcerea de la munte, pe DN1. Au plecat devreme, ca toată lumea.'},
+ {id:'50-de-metri',eps:['ep2','ep3','andru','viu','ep26'],p:15,cu:['amandoi','pisica'],nou:'2026-12-28',t:'50 de metri',d:'Magazinul e peste drum. Strada e patinoar.'},
  {id:'returul',eps:['ep2','ep3','andru','ep6','ep8','viu','ep20'],p:23.6,cu:['amandoi','pisica','craciun'],nou:'2026-12-28',t:'Returul',d:'Andra returnează puloverul primit de la Andru. Apoi vede reducerile de după Crăciun.'},
  {id:'cutia',eps:['ep2','ep3','andru','ep8','viu','ep21'],p:24.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Cutia',d:'Andra ia un pat nou pentru pisică. Pisica preferă cutia, iar patul se returnează doar în ea.'},
  {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
