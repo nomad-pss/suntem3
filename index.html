@@ -168,7 +168,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -183,7 +185,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -509,7 +511,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -649,13 +651,11 @@ DUR=21.4;
 CUT={mall:2.6,minut:4.8,panica:7.4,coada:10,depr:12.4,bol:15.2,casa:17.6};
 /* ---------- PISICI ȘI RECUZITĂ ---------- */
 const PISICI=[['#f0a04b','#d98835','#d08030','#ffe9c9','#b8651f'],['#4a4458','#3b3550','#383248','#8b8498','#2b2438'],['#f7f1e6','#e6dccb','#d9cdb8','#ffffff','#d8a46a'],['#c99a6b','#a5714a','#a5714a','#f3dfc4','#6b3f33'],['#b9c4d8','#9aa8c2','#93a0b8','#ffffff','#6f7f9f'],['#8a6a52','#74563f','#6d503a','#e6c9a8','#4a3226']];
-function mitza(x,y,s,o={}){cat(x,y,s,o);const k=(o.pal||['#9b9eb6'])[0];G(x,y,0,s,()=>G(0,-70,o.rot||0,1,()=>{
-  if(o.happy)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}
-  if(o.zen)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-22 Q${d*62},12 ${d*62+32},-22`,null,10);}
+function mitza(x,y,s,o={}){cat(x,y,s,{...o,ochi:o.happy?'fericit':o.zen?'inchis':o.ochi,fata:()=>{
   if(o.lacrimi)for(const d of[-1,1]){const q=((o.t||0)*.7+(d>0?.5:0))%1;c.globalAlpha=1-q*q;P(`M${d*74},${16+q*80} q16,26 0,34 q-16,-8 0,-34`,'#a8e0ff',4);c.globalAlpha=1;}
   if(o.gura){E(0,44,24,26,'#8c2c3c',6);E(0,58,13,9,'#ff8d8d',0);}
   if(o.ochelari){P('M-112,-44 L-8,-44 Q-14,18 -58,18 Q-104,18 -112,-44Z M112,-44 L8,-44 Q14,18 58,18 Q104,18 112,-44Z','#1a1026',7);P('M-90,-30 l26,0 M34,-30 l26,0',null,6,'#8fa6e8');}
-  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}));}
+  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}});}
 function labuta(x1,y1,x2,y2,s=1,k='#9b9eb6',v='#dcdcea'){for(const[w,q]of[[66*s,INK],[52*s,k]]){c.lineCap='round';c.lineWidth=w;c.strokeStyle=q;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}E(x2,y2,38*s,33*s,v,7);}
 function bol(x,y,s=1,o={}){G(x,y,0,s,()=>{if(o.plin!==0){P('M-120,-34 Q-90,-130 0,-140 Q90,-130 120,-34Z','#a5633f');for(let i=0;i<16;i++)E(-86+(i%6)*34+(i>5?14:0)-(i>10?10:0),-44-Math.floor(i/6)*32,17,13,i%3?'#c98f5f':'#8a5237',5);}
   P('M-140,-34 L140,-34 L112,50 L-112,50Z',o.col||RED);R(-150,-50,300,26,13,o.col2||'#f0596d',7);G(0,14,0,.5,()=>{E(0,14,26,20,'#fff',0);for(const[a,b]of[[-30,-10],[-11,-24],[11,-24],[30,-10]])E(a,b,10,12,'#fff',0);});});}
@@ -889,7 +889,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -904,7 +906,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -1128,7 +1130,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -1143,7 +1147,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -1544,7 +1548,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -1559,7 +1565,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -1885,7 +1891,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -2020,7 +2026,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -2035,7 +2043,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -2361,7 +2369,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -2494,7 +2502,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -2509,7 +2519,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -2835,7 +2845,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -3017,7 +3027,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -3032,7 +3044,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -3358,7 +3370,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -3515,7 +3527,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -3530,7 +3544,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -3856,7 +3870,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -4020,7 +4034,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -4035,7 +4051,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -4361,7 +4377,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -4580,7 +4596,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -4595,7 +4613,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -4921,7 +4939,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -5139,7 +5157,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -5154,7 +5174,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -5480,7 +5500,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -5641,7 +5661,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -5656,7 +5678,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -5982,7 +6004,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -6061,13 +6083,11 @@ DUR=21.4;
 CUT={mall:2.6,minut:4.8,panica:7.4,coada:10,depr:12.4,bol:15.2,casa:17.6};
 /* ---------- PISICI ȘI RECUZITĂ ---------- */
 const PISICI=[['#f0a04b','#d98835','#d08030','#ffe9c9','#b8651f'],['#4a4458','#3b3550','#383248','#8b8498','#2b2438'],['#f7f1e6','#e6dccb','#d9cdb8','#ffffff','#d8a46a'],['#c99a6b','#a5714a','#a5714a','#f3dfc4','#6b3f33'],['#b9c4d8','#9aa8c2','#93a0b8','#ffffff','#6f7f9f'],['#8a6a52','#74563f','#6d503a','#e6c9a8','#4a3226']];
-function mitza(x,y,s,o={}){cat(x,y,s,o);const k=(o.pal||['#9b9eb6'])[0];G(x,y,0,s,()=>G(0,-70,o.rot||0,1,()=>{
-  if(o.happy)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}
-  if(o.zen)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-22 Q${d*62},12 ${d*62+32},-22`,null,10);}
+function mitza(x,y,s,o={}){cat(x,y,s,{...o,ochi:o.happy?'fericit':o.zen?'inchis':o.ochi,fata:()=>{
   if(o.lacrimi)for(const d of[-1,1]){const q=((o.t||0)*.7+(d>0?.5:0))%1;c.globalAlpha=1-q*q;P(`M${d*74},${16+q*80} q16,26 0,34 q-16,-8 0,-34`,'#a8e0ff',4);c.globalAlpha=1;}
   if(o.gura){E(0,44,24,26,'#8c2c3c',6);E(0,58,13,9,'#ff8d8d',0);}
   if(o.ochelari){P('M-112,-44 L-8,-44 Q-14,18 -58,18 Q-104,18 -112,-44Z M112,-44 L8,-44 Q14,18 58,18 Q104,18 112,-44Z','#1a1026',7);P('M-90,-30 l26,0 M34,-30 l26,0',null,6,'#8fa6e8');}
-  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}));}
+  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}});}
 function labuta(x1,y1,x2,y2,s=1,k='#9b9eb6',v='#dcdcea'){for(const[w,q]of[[66*s,INK],[52*s,k]]){c.lineCap='round';c.lineWidth=w;c.strokeStyle=q;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}E(x2,y2,38*s,33*s,v,7);}
 function bol(x,y,s=1,o={}){G(x,y,0,s,()=>{if(o.plin!==0){P('M-120,-34 Q-90,-130 0,-140 Q90,-130 120,-34Z','#a5633f');for(let i=0;i<16;i++)E(-86+(i%6)*34+(i>5?14:0)-(i>10?10:0),-44-Math.floor(i/6)*32,17,13,i%3?'#c98f5f':'#8a5237',5);}
   P('M-140,-34 L140,-34 L112,50 L-112,50Z',o.col||RED);R(-150,-50,300,26,13,o.col2||'#f0596d',7);G(0,14,0,.5,()=>{E(0,14,26,20,'#fff',0);for(const[a,b]of[[-30,-10],[-11,-24],[11,-24],[30,-10]])E(a,b,10,12,'#fff',0);});});}
@@ -6222,7 +6242,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -6237,7 +6259,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -6563,7 +6585,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -6703,13 +6725,11 @@ DUR=21.4;
 CUT={mall:2.6,minut:4.8,panica:7.4,coada:10,depr:12.4,bol:15.2,casa:17.6};
 /* ---------- PISICI ȘI RECUZITĂ ---------- */
 const PISICI=[['#f0a04b','#d98835','#d08030','#ffe9c9','#b8651f'],['#4a4458','#3b3550','#383248','#8b8498','#2b2438'],['#f7f1e6','#e6dccb','#d9cdb8','#ffffff','#d8a46a'],['#c99a6b','#a5714a','#a5714a','#f3dfc4','#6b3f33'],['#b9c4d8','#9aa8c2','#93a0b8','#ffffff','#6f7f9f'],['#8a6a52','#74563f','#6d503a','#e6c9a8','#4a3226']];
-function mitza(x,y,s,o={}){cat(x,y,s,o);const k=(o.pal||['#9b9eb6'])[0];G(x,y,0,s,()=>G(0,-70,o.rot||0,1,()=>{
-  if(o.happy)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}
-  if(o.zen)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-22 Q${d*62},12 ${d*62+32},-22`,null,10);}
+function mitza(x,y,s,o={}){cat(x,y,s,{...o,ochi:o.happy?'fericit':o.zen?'inchis':o.ochi,fata:()=>{
   if(o.lacrimi)for(const d of[-1,1]){const q=((o.t||0)*.7+(d>0?.5:0))%1;c.globalAlpha=1-q*q;P(`M${d*74},${16+q*80} q16,26 0,34 q-16,-8 0,-34`,'#a8e0ff',4);c.globalAlpha=1;}
   if(o.gura){E(0,44,24,26,'#8c2c3c',6);E(0,58,13,9,'#ff8d8d',0);}
   if(o.ochelari){P('M-112,-44 L-8,-44 Q-14,18 -58,18 Q-104,18 -112,-44Z M112,-44 L8,-44 Q14,18 58,18 Q104,18 112,-44Z','#1a1026',7);P('M-90,-30 l26,0 M34,-30 l26,0',null,6,'#8fa6e8');}
-  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}));}
+  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}});}
 function labuta(x1,y1,x2,y2,s=1,k='#9b9eb6',v='#dcdcea'){for(const[w,q]of[[66*s,INK],[52*s,k]]){c.lineCap='round';c.lineWidth=w;c.strokeStyle=q;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}E(x2,y2,38*s,33*s,v,7);}
 function bol(x,y,s=1,o={}){G(x,y,0,s,()=>{if(o.plin!==0){P('M-120,-34 Q-90,-130 0,-140 Q90,-130 120,-34Z','#a5633f');for(let i=0;i<16;i++)E(-86+(i%6)*34+(i>5?14:0)-(i>10?10:0),-44-Math.floor(i/6)*32,17,13,i%3?'#c98f5f':'#8a5237',5);}
   P('M-140,-34 L140,-34 L112,50 L-112,50Z',o.col||RED);R(-150,-50,300,26,13,o.col2||'#f0596d',7);G(0,14,0,.5,()=>{E(0,14,26,20,'#fff',0);for(const[a,b]of[[-30,-10],[-11,-24],[11,-24],[30,-10]])E(a,b,10,12,'#fff',0);});});}
@@ -6937,7 +6957,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -6952,7 +6974,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -7278,7 +7300,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -7561,7 +7583,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -7576,7 +7600,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -7889,7 +7913,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -7904,7 +7930,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -8230,7 +8256,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -8455,7 +8481,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -8470,7 +8498,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -8796,7 +8824,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -8947,8 +8975,7 @@ function viu(id,o,f){const v=vorbeste(id),b=DECALAJ[id]||0,p={...o,eye:[...(o.ey
  head=o=>{const id=o.style==='curly'?'mama':!o.style||o.style==='bun'?'andra':0;if(in_||!id)return h0(o);in_=1;viu(id,o,h0);in_=0;};
  andruHead=(o={})=>{if(in_)return a0(o);in_=1;viu('andru',o,a0);in_=0;};
  torso=(...r)=>{const s=sin(VT*2.1+(r[0]===BLUE||r[0]===GEACA?1.7:0));G(0,760,0,[1+.005*s,1+.009*s],()=>G(0,-760,0,1,()=>t0(...r)));};
- cat=(x,y,s,o={})=>G(x,y+200*s,0,[1,1+.014*sin(VT*2.6)],()=>{const p={...o,rot:(o.rot||0)+sin(VT*.9)*.025};c0(0,-200*s,s,p);
-   if(clipeste('pisica',4.2)&&!o.shock){const k=(o.pal||['#9b9eb6'])[0];G(0,-200*s,0,s,()=>G(0,-70,p.rot,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-20 Q${d*62},2 ${d*62+32},-20`,null,10);}}));}});}
+ cat=(x,y,s,o={})=>G(x,y+200*s,0,[1,1+.014*sin(VT*2.6)],()=>{const p={...o,rot:(o.rot||0)+sin(VT*.9)*.025};if(!o.ochi&&!o.shock&&clipeste('pisica',4.2))p.ochi='inchis';c0(0,-200*s,s,p);});}
 
 /* Episodul 18: Ai simțit? (amândoi și pisica; după cutremurele slabe din Vrancea, 25 decembrie 2026, fără pagube anunțate).
    Folosește ep2, ep3, andru, ep8, ep12 (sufragerie), viu (clipit, respirat, gura). */
@@ -9085,7 +9112,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -9100,7 +9129,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -9426,7 +9455,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -9606,13 +9635,11 @@ DUR=21.4;
 CUT={mall:2.6,minut:4.8,panica:7.4,coada:10,depr:12.4,bol:15.2,casa:17.6};
 /* ---------- PISICI ȘI RECUZITĂ ---------- */
 const PISICI=[['#f0a04b','#d98835','#d08030','#ffe9c9','#b8651f'],['#4a4458','#3b3550','#383248','#8b8498','#2b2438'],['#f7f1e6','#e6dccb','#d9cdb8','#ffffff','#d8a46a'],['#c99a6b','#a5714a','#a5714a','#f3dfc4','#6b3f33'],['#b9c4d8','#9aa8c2','#93a0b8','#ffffff','#6f7f9f'],['#8a6a52','#74563f','#6d503a','#e6c9a8','#4a3226']];
-function mitza(x,y,s,o={}){cat(x,y,s,o);const k=(o.pal||['#9b9eb6'])[0];G(x,y,0,s,()=>G(0,-70,o.rot||0,1,()=>{
-  if(o.happy)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}
-  if(o.zen)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-22 Q${d*62},12 ${d*62+32},-22`,null,10);}
+function mitza(x,y,s,o={}){cat(x,y,s,{...o,ochi:o.happy?'fericit':o.zen?'inchis':o.ochi,fata:()=>{
   if(o.lacrimi)for(const d of[-1,1]){const q=((o.t||0)*.7+(d>0?.5:0))%1;c.globalAlpha=1-q*q;P(`M${d*74},${16+q*80} q16,26 0,34 q-16,-8 0,-34`,'#a8e0ff',4);c.globalAlpha=1;}
   if(o.gura){E(0,44,24,26,'#8c2c3c',6);E(0,58,13,9,'#ff8d8d',0);}
   if(o.ochelari){P('M-112,-44 L-8,-44 Q-14,18 -58,18 Q-104,18 -112,-44Z M112,-44 L8,-44 Q14,18 58,18 Q104,18 112,-44Z','#1a1026',7);P('M-90,-30 l26,0 M34,-30 l26,0',null,6,'#8fa6e8');}
-  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}));}
+  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}});}
 function labuta(x1,y1,x2,y2,s=1,k='#9b9eb6',v='#dcdcea'){for(const[w,q]of[[66*s,INK],[52*s,k]]){c.lineCap='round';c.lineWidth=w;c.strokeStyle=q;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}E(x2,y2,38*s,33*s,v,7);}
 function bol(x,y,s=1,o={}){G(x,y,0,s,()=>{if(o.plin!==0){P('M-120,-34 Q-90,-130 0,-140 Q90,-130 120,-34Z','#a5633f');for(let i=0;i<16;i++)E(-86+(i%6)*34+(i>5?14:0)-(i>10?10:0),-44-Math.floor(i/6)*32,17,13,i%3?'#c98f5f':'#8a5237',5);}
   P('M-140,-34 L140,-34 L112,50 L-112,50Z',o.col||RED);R(-150,-50,300,26,13,o.col2||'#f0596d',7);G(0,14,0,.5,()=>{E(0,14,26,20,'#fff',0);for(const[a,b]of[[-30,-10],[-11,-24],[11,-24],[30,-10]])E(a,b,10,12,'#fff',0);});});}
@@ -9836,7 +9863,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -9851,7 +9880,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -10177,7 +10206,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -10337,8 +10366,7 @@ function viu(id,o,f){const v=vorbeste(id),b=DECALAJ[id]||0,p={...o,eye:[...(o.ey
  head=o=>{const id=o.style==='curly'?'mama':!o.style||o.style==='bun'?'andra':0;if(in_||!id)return h0(o);in_=1;viu(id,o,h0);in_=0;};
  andruHead=(o={})=>{if(in_)return a0(o);in_=1;viu('andru',o,a0);in_=0;};
  torso=(...r)=>{const s=sin(VT*2.1+(r[0]===BLUE||r[0]===GEACA?1.7:0));G(0,760,0,[1+.005*s,1+.009*s],()=>G(0,-760,0,1,()=>t0(...r)));};
- cat=(x,y,s,o={})=>G(x,y+200*s,0,[1,1+.014*sin(VT*2.6)],()=>{const p={...o,rot:(o.rot||0)+sin(VT*.9)*.025};c0(0,-200*s,s,p);
-   if(clipeste('pisica',4.2)&&!o.shock){const k=(o.pal||['#9b9eb6'])[0];G(0,-200*s,0,s,()=>G(0,-70,p.rot,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-20 Q${d*62},2 ${d*62+32},-20`,null,10);}}));}});}
+ cat=(x,y,s,o={})=>G(x,y+200*s,0,[1,1+.014*sin(VT*2.6)],()=>{const p={...o,rot:(o.rot||0)+sin(VT*.9)*.025};if(!o.ochi&&!o.shock&&clipeste('pisica',4.2))p.ochi='inchis';c0(0,-200*s,s,p);});}
 
 /* Episodul 20: Returul (amândoi și pisica; 27 decembrie, coada la returul cadourilor; magazinul nu e numit).
    Folosește ep2, ep3, andru, ep6 (confetti), ep8 (picioare), viu. */
@@ -10489,7 +10517,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -10504,7 +10534,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -10830,7 +10860,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}
@@ -10919,8 +10949,7 @@ function viu(id,o,f){const v=vorbeste(id),b=DECALAJ[id]||0,p={...o,eye:[...(o.ey
  head=o=>{const id=o.style==='curly'?'mama':!o.style||o.style==='bun'?'andra':0;if(in_||!id)return h0(o);in_=1;viu(id,o,h0);in_=0;};
  andruHead=(o={})=>{if(in_)return a0(o);in_=1;viu('andru',o,a0);in_=0;};
  torso=(...r)=>{const s=sin(VT*2.1+(r[0]===BLUE||r[0]===GEACA?1.7:0));G(0,760,0,[1+.005*s,1+.009*s],()=>G(0,-760,0,1,()=>t0(...r)));};
- cat=(x,y,s,o={})=>G(x,y+200*s,0,[1,1+.014*sin(VT*2.6)],()=>{const p={...o,rot:(o.rot||0)+sin(VT*.9)*.025};c0(0,-200*s,s,p);
-   if(clipeste('pisica',4.2)&&!o.shock){const k=(o.pal||['#9b9eb6'])[0];G(0,-200*s,0,s,()=>G(0,-70,p.rot,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-20 Q${d*62},2 ${d*62+32},-20`,null,10);}}));}});}
+ cat=(x,y,s,o={})=>G(x,y+200*s,0,[1,1+.014*sin(VT*2.6)],()=>{const p={...o,rot:(o.rot||0)+sin(VT*.9)*.025};if(!o.ochi&&!o.shock&&clipeste('pisica',4.2))p.ochi='inchis';c0(0,-200*s,s,p);});}
 
 /* Episodul 21: Cutia (toți trei; un colet primit pe 14 decembrie 2026 are ultima zi de retur pe 28).
    Folosește ep2, ep3, andru, ep8 (picioare), viu. */
@@ -10933,7 +10962,7 @@ function patPisica(x,y,s,f){G(x,y,0,s,()=>{E(0,10,250,96,'#b46a86',9);E(0,-6,196
 /* cutia de carton, cu pisica înăuntru */
 function cutia21(x,y,s,f){G(x,y,0,s,()=>{P('M-210,-90 L210,-90 L190,-20 L-190,-20Z','#8f5f36',8);if(f)f();P('M-220,-70 L-300,-128 L-262,-20 L-210,20Z','#e3b67c',8);P('M220,-70 L300,-128 L262,-20 L210,20Z','#e3b67c',8);R(-220,-50,440,250,8,'#d8a46a',9);c.fillStyle='#c98f52';c.fillRect(-34,-46,68,242);R(70,96,118,72,6,'#fff',5);for(let i=0;i<9;i++)c.fillRect(82+i*11,108,i%3?4:7,46);txt('PAT PISICĂ',-124,24,28,{ol:0,f:'#7a4f28'});P('M-160,150 l0,-50 M-178,118 l18,-20 l18,20 M-100,150 l0,-50 M-118,118 l18,-20 l18,20',null,7,'#7a4f28');});}
 /* pisica dormind: ochii închiși peste pisica obișnuită; o.un = întredeschide un ochi */
-function somn(x,y,s,t,o={}){cat(x,y,s,{t:t*.4,judge:.9,gx:o.gx||0,gy:o.gy||0});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){if(o.un===d)continue;E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-22 Q${d*62},4 ${d*62+32},-22`,null,10);}}));}
+function somn(x,y,s,t,o={}){cat(x,y,s,{t:t*.4,judge:.9,gx:o.gx||0,gy:o.gy||0,ochi:[-1,1].map(d=>o.un===d?0:'inchis')});}
 function zzz(x,y,t,s=1){for(let i=0;i<3;i++){const q=(t*.45+i/3)%1;c.globalAlpha=(1-q)*.95;txt('Z',x+q*90*s,y-q*190*s,(34+q*40)*s,{f:'#bfe8ff'});c.globalAlpha=1;}}
 function sunca(x,y,m){P(`M${x},-400 L${x},${y-70}`,null,8,'#f4e4d2');if(m<1)G(x,y,sin(m*0),1,()=>{P('M-84,-40 C-70,-96 74,-92 88,-36 C100,40 40,84 -14,74 C-74,64 -100,20 -84,-40Z','#f48f9a',8);P('M-50,-30 C-30,-60 40,-56 54,-24 M-46,14 q40,34 80,10',null,8,'#ffd0d4');E(14,-6,13,13,'#fff',5);});}
 const A21=(x,y,s,l,g)=>G(x,y,0,s,()=>{picioare();torso();head(l);if(g)g();}),B21=(x,y,s,l,g)=>G(x,y,0,s,()=>{picioare('#3b3550','#2b2438');andruBody();andruHead(l);if(g)g();});
@@ -10953,7 +10982,7 @@ render=function(ctx,t){start(ctx);VT=RT(t);const C=CUT;
     caption(['„Șșș.',{s:'DOARME.”',f:YEL}],t,C.doarme+.06,240,140);}
   else if(t<C.luat){const u=t-C.sunca,y=lerp(700,1040,eo(prog(u,.1,.9)));shotCam(u,540,1090,1.1,()=>{living(t,{notree:1});sunca(540+sin(u*3)*26,y,0);cutia21(540,1610,1.35,()=>somn(0,-90,1,t,{un:u>1.1?1:0,gy:-.9}));if(u<1.1)zzz(740,1300,t);});
     caption(['Andru încearcă',{s:'cu ȘUNCĂ.',f:YEL}],t,C.sunca+.06,240,122);}
-  else if(t<C.noapte){const u=t-C.luat;shotCam(u,540,1090,1.1,()=>{living(t,{notree:1});P(`M${540+sin(u*4)*20},-400 L${540+sin(u*5)*46},1000`,null,8,'#f4e4d2');P(`M${540+sin(u*5)*46},1000 q-20,16 -10,34 m10,-34 q22,14 14,36`,null,7,'#f4e4d2');cutia21(540,1610,1.35,()=>{catHappy(0,-90,1,t);G(0,-90,0,1,()=>{for(const d of[-1,1])E(d*70,-28,22+sin(u*16)*5,18+sin(u*16)*4,'#dcdcea',5);});});});
+  else if(t<C.noapte){const u=t-C.luat;shotCam(u,540,1090,1.1,()=>{living(t,{notree:1});P(`M${540+sin(u*4)*20},-400 L${540+sin(u*5)*46},1000`,null,8,'#f4e4d2');P(`M${540+sin(u*5)*46},1000 q-20,16 -10,34 m10,-34 q22,14 14,36`,null,7,'#f4e4d2');cutia21(540,1610,1.35,()=>{catHappy(0,-90,1,t,{fata:()=>{for(const d of[-1,1])E(d*70,42,22+sin(u*16)*5,18+sin(u*16)*4,'#dcdcea',5);}});});});
     caption(['Șunca a dispărut.',{s:'PISICA, NU.',f:YEL}],t,C.luat+.06,240,112);}
   else if(t<C.miez){const u=t-C.noapte;shotCam(u,540,1080,1.04,()=>{living(t,{notree:1,night:1});G(250,1150,-.05,.84,()=>{torso();head({eye:['half','half'],gx:.7,gy:.7,mouth:'flat',bags:1,wild:.6});});G(830,1130,.05,.84,()=>{andruBody();andruHead({eye:['closed','closed'],mouth:'smile'});});cutia21(540,1680,1.12,()=>somn(0,-90,1,t));grade(.6);glow(540,1500,620,.4,'255,215,140');zzz(690,1370,t);});
     timeTag('23:58',t,C.noapte);caption(['Termenul expiră',{s:'la MIEZUL NOPȚII.',f:YEL}],t,C.noapte+.06,350,92);}
@@ -11064,7 +11093,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -11079,7 +11110,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */
@@ -11405,7 +11436,7 @@ function withArm(col,f){ARM=col;f();ARM=HOOD;}
 const ANDRA_IDLE=()=>{};
 function heart(x,y,s,a=1){G(x,y,0,s,()=>{c.globalAlpha=a;P('M0,40 C-70,-8 -38,-56 0,-20 C38,-56 70,-8 0,40Z','#ff4d6d',7);c.globalAlpha=1;});}
 function hearts(x,y,t,n=4){for(let i=0;i<n;i++){const q=(t*.6+i/n)%1;heart(x+sin(i*2.4)*210+sin(t*4+i)*14,y-q*260,.7+.4*sin(i+1),1-q);}}
-function catHappy(x,y,s,t){cat(x,y,s,{t});G(x,y,0,s,()=>G(0,-70,0,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,'#9b9eb6',0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}}));}
+function catHappy(x,y,s,t,o={}){cat(x,y,s,{t,ochi:'fericit',...o});}
 function mushroom(x,y,s=1){G(x,y,0,s,()=>{c.globalAlpha=.3;E(0,-70,150,130,YEL,0);c.globalAlpha=1;P('M-34,-50 L34,-50 L46,50 L-46,50Z','#fff3d0');P('M-110,-46 C-110,-150 110,-150 110,-46 Q0,-22 -110,-46Z','#ff5d4d');E(-50,-78,18,14,'#fff',0);E(8,-98,22,16,'#fff',0);E(62,-72,15,12,'#fff',0);E(-12,0,5,7,INK,0);E(14,0,5,7,INK,0);P('M-8,16 q9,9 18,0',null,5);});}
 function tag(label,val,bad,t,t0){const k=back(prog(t,t0,t0+.15));G(540,196,0,lerp(.85,1,k),()=>{R(-235,-56,470,112,24,'#fff',8);txt(label,-210,0,40,{ol:0,f:'#777',al:'left'});txt(val,210,0,54,{ol:0,f:bad?RED:'#2f8f5b',al:'right'});});}
 function nerves(v,t){const sh=v>.9?sin(t*60)*5:0;G(540+sh,196,0,1,()=>{R(-290,-50,580,100,26,'#fff',8);txt('NERVI',-265,0,42,{ol:0,f:'#2b1b33',al:'left'});R(-100,-24,365,48,16,'#e6e3ee',5);const w=365*clamp(v);if(w>8)R(-100,-24,w,48,16,v<.4?'#59c27a':v<.75?'#ffb52e':'#ff3b4e',5);});}

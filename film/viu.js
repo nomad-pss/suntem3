@@ -14,5 +14,4 @@ function viu(id,o,f){const v=vorbeste(id),b=DECALAJ[id]||0,p={...o,eye:[...(o.ey
  head=o=>{const id=o.style==='curly'?'mama':!o.style||o.style==='bun'?'andra':0;if(in_||!id)return h0(o);in_=1;viu(id,o,h0);in_=0;};
  andruHead=(o={})=>{if(in_)return a0(o);in_=1;viu('andru',o,a0);in_=0;};
  torso=(...r)=>{const s=sin(VT*2.1+(r[0]===BLUE||r[0]===GEACA?1.7:0));G(0,760,0,[1+.005*s,1+.009*s],()=>G(0,-760,0,1,()=>t0(...r)));};
- cat=(x,y,s,o={})=>G(x,y+200*s,0,[1,1+.014*sin(VT*2.6)],()=>{const p={...o,rot:(o.rot||0)+sin(VT*.9)*.025};c0(0,-200*s,s,p);
-   if(clipeste('pisica',4.2)&&!o.shock){const k=(o.pal||['#9b9eb6'])[0];G(0,-200*s,0,s,()=>G(0,-70,p.rot,1,()=>{for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-20 Q${d*62},2 ${d*62+32},-20`,null,10);}}));}});}
+ cat=(x,y,s,o={})=>G(x,y+200*s,0,[1,1+.014*sin(VT*2.6)],()=>{const p={...o,rot:(o.rot||0)+sin(VT*.9)*.025};if(!o.ochi&&!o.shock&&clipeste('pisica',4.2))p.ochi='inchis';c0(0,-200*s,s,p);});}

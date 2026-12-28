@@ -81,7 +81,9 @@ function holdPhone(y=350,r=0){arm(-222,330,-112,y+50,-50,70);arm(222,330,112,y+5
 /* ---------- CAT ---------- */
 /* ochiul face parte din blană: migdală cu colțul din afară ridicat; pleoapa e chiar blana, deci se conturează doar deschiderea
    (gros sus, subțire și în culoarea dungilor jos). d = partea, j = cât judecă (coboară pleoapa), J = înclinarea ei */
-function ochiPisica(d,j,J,o,CS){const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
+/* o.ochi: 'inchis' | 'fericit' (sau [stânga, dreapta]): se desenează DOAR ochiul închis, nu un petic peste cel deschis */
+function ochiPisica(d,j,J,o,CS){const m=Array.isArray(o.ochi)?o.ochi[d>0?1:0]:o.ochi;if(m==='inchis'){P('M-32,-2 Q0,24 32,-2',null,10);return;}if(m==='fericit'){P('M-32,12 Q0,-28 32,12',null,10);E(d*34,42,22,13,'rgba(255,120,130,.5)',0);return;}
+  const rx=39,l=-39+37*j+(o.shock?-6:0),sus=[],jos=[];
   for(let i=0;i<=36;i++){const x=-rx+i*rx/18,k=Math.sqrt(Math.max(0,1-x*x/rx/rx)),inc=-x*d*.13,t=Math.max(-37*Math.pow(k,.85)+inc,l-J*x*d*.11-4*k),q=33*Math.pow(k,.9)+inc;if(t<=q){sus.push([x,t]);jos.push([x,q]);}}
   const lin=L=>L.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),f='M'+lin(sus)+' L'+lin([...jos].reverse())+'Z',gx=(o.gx||0)*13,gy=(o.gy||0)*9+(j>.4?7:0);
   c.save();c.clip(new Path2D(f));c.fillStyle='#ffe57a';c.fillRect(-60,-60,120,120);E(0,30,44,26,'#fff3b0',0);E(gx,gy,o.shock?8:o.trist?21:14,o.shock?10:26,'#22182c',0);E(gx-(o.shock?3:6),gy-(o.shock?4:7),o.shock?3:o.trist?8:5,o.shock?3:o.trist?9:7,'#fff',0);if(o.trist)E(gx+8,gy+11,4,4,'#fff',0);
@@ -96,7 +98,7 @@ function cat(x,y,s,o={}){const t=o.t||0,j=o.judge||0,J=o.trist?-j:j,[CB,CT,CL,CA
   G(0,-70,o.rot||0,1,()=>{P('M-122,-50 L-112,-146 L-40,-104Z',CB);P('M122,-50 L112,-146 L40,-104Z',CB);P('M-104,-76 L-100,-120 L-66,-98Z','#f3a6b4',0);P('M104,-76 L100,-120 L66,-98Z','#f3a6b4',0);
     E(0,-18,142,112,CB);P('M-24,-124 L-18,-88 M0,-128 L0,-84 M24,-124 L18,-88',null,9,CS);E(0,30,62,42,CA,0);
     for(const d of[-1,1]){G(d*62,-20,0,1,()=>ochiPisica(d,j,J,o,CS));P(`M${d*80},26 L${d*168},14 M${d*80},38 L${d*166},46`,null,4);}
-    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);});
+    P('M-12,14 L12,14 L0,27Z','#f28ba0',5);P(j>.4?'M-30,50 Q-14,38 0,44 Q14,38 30,50':'M-26,36 Q-12,50 0,34 Q12,50 26,36',null,6);if(o.fata)o.fata();});
 });}
 
 /* ---------- BEDROOM ---------- */

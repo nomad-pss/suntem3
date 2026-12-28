@@ -4,13 +4,11 @@ DUR=21.4;
 CUT={mall:2.6,minut:4.8,panica:7.4,coada:10,depr:12.4,bol:15.2,casa:17.6};
 /* ---------- PISICI ȘI RECUZITĂ ---------- */
 const PISICI=[['#f0a04b','#d98835','#d08030','#ffe9c9','#b8651f'],['#4a4458','#3b3550','#383248','#8b8498','#2b2438'],['#f7f1e6','#e6dccb','#d9cdb8','#ffffff','#d8a46a'],['#c99a6b','#a5714a','#a5714a','#f3dfc4','#6b3f33'],['#b9c4d8','#9aa8c2','#93a0b8','#ffffff','#6f7f9f'],['#8a6a52','#74563f','#6d503a','#e6c9a8','#4a3226']];
-function mitza(x,y,s,o={}){cat(x,y,s,o);const k=(o.pal||['#9b9eb6'])[0];G(x,y,0,s,()=>G(0,-70,o.rot||0,1,()=>{
-  if(o.happy)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-8 Q${d*62},-48 ${d*62+32},-8`,null,10);E(d*96,22,22,13,'rgba(255,120,130,.5)',0);}
-  if(o.zen)for(const d of[-1,1]){E(d*62,-20,51,44,k,0);P(`M${d*62-32},-22 Q${d*62},12 ${d*62+32},-22`,null,10);}
+function mitza(x,y,s,o={}){cat(x,y,s,{...o,ochi:o.happy?'fericit':o.zen?'inchis':o.ochi,fata:()=>{
   if(o.lacrimi)for(const d of[-1,1]){const q=((o.t||0)*.7+(d>0?.5:0))%1;c.globalAlpha=1-q*q;P(`M${d*74},${16+q*80} q16,26 0,34 q-16,-8 0,-34`,'#a8e0ff',4);c.globalAlpha=1;}
   if(o.gura){E(0,44,24,26,'#8c2c3c',6);E(0,58,13,9,'#ff8d8d',0);}
   if(o.ochelari){P('M-112,-44 L-8,-44 Q-14,18 -58,18 Q-104,18 -112,-44Z M112,-44 L8,-44 Q14,18 58,18 Q104,18 112,-44Z','#1a1026',7);P('M-90,-30 l26,0 M34,-30 l26,0',null,6,'#8fa6e8');}
-  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}));}
+  if(o.coif)G(o.coif===2?56:0,-112,o.coif===2?.5:0,1,()=>{P('M-52,0 L0,-118 L52,0 Q0,16 -52,0Z','#ff5d6c');P('M-34,-36 L22,-66 M-14,-6 L44,-22',null,9,YEL);E(0,-120,20,20,YEL,6);});}});}
 function labuta(x1,y1,x2,y2,s=1,k='#9b9eb6',v='#dcdcea'){for(const[w,q]of[[66*s,INK],[52*s,k]]){c.lineCap='round';c.lineWidth=w;c.strokeStyle=q;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}E(x2,y2,38*s,33*s,v,7);}
 function bol(x,y,s=1,o={}){G(x,y,0,s,()=>{if(o.plin!==0){P('M-120,-34 Q-90,-130 0,-140 Q90,-130 120,-34Z','#a5633f');for(let i=0;i<16;i++)E(-86+(i%6)*34+(i>5?14:0)-(i>10?10:0),-44-Math.floor(i/6)*32,17,13,i%3?'#c98f5f':'#8a5237',5);}
   P('M-140,-34 L140,-34 L112,50 L-112,50Z',o.col||RED);R(-150,-50,300,26,13,o.col2||'#f0596d',7);G(0,14,0,.5,()=>{E(0,14,26,20,'#fff',0);for(const[a,b]of[[-30,-10],[-11,-24],[11,-24],[30,-10]])E(a,b,10,12,'#fff',0);});});}
