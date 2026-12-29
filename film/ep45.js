@@ -35,7 +35,6 @@ function lant45(u,t){const pas=.6,k=Math.min(4.999,u/pas),i=Math.floor(k),f=u>=5
     const face=q=>act.forEach(([j,x,o])=>{const ap=o.st||o.dr;if(!!ap===q)om(LANT45[j],x,1000,S,q?{...o,tine:()=>{}}:o);});face(false);
     /* cutia stă în spatele mâinilor, în fața corpurilor */act.filter(q=>q[2].st||q[2].dr).forEach(([j,x,o])=>om(LANT45[j],x,1000,S,{...o,st:o.st||null,dr:o.dr||null}));cutie45(540,by,.82*S/.74,i+(f>.5?1:0),sin(f*PI)*.08);
     act.filter(q=>q[2].st||q[2].dr).forEach(([j,x,o])=>G(x,1000,0,S,()=>{const p=OM[LANT45[j]];if(o.st)brat(-1,o.st,p);if(o.dr)brat(1,o.dr,p);}));});}
-const panica45={st:[-178,70,{m:'desch'}],dr:[178,70,{m:'desch'}]};
 /* peștele „întors de la mare”: pește → pălărie → ochelari de soare */
 const pestemare45=(x,y,s,o={})=>{peste45(x,y,s,o);G(x,y,o.r||0,[s*(o.m?-1:1),s],()=>{P('M-128,-352 Q-120,-476 -10,-476 Q98,-476 112,-352Z','#f6d58a',10);P('M-128,-366 Q-10,-336 112,-366 L112,-392 Q-10,-362 -126,-392Z','#ff5d8f',7);E(-8,-346,190,28,'#f6d58a',10);P('M-150,-268 L38,-280',null,14);for(const[a,b]of[[-96,-258],[-10,-270]]){R(a-46,b-34,92,72,26,'#231a38',9);P(`M${a-22},${b+14} L${a+8},${b-20}`,null,8,'rgba(255,255,255,.55)');}});};
 /* televizorul lor */
