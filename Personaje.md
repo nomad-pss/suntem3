@@ -61,5 +61,6 @@
 37. Mihaela (amândoi, cu vecina, șeful, colegii și Mihaela; mesajul copiat, 1 ianuarie)
 38. Îl scot mâine (amândoi, cu vecinul de sus și vecina; brad la ghiveci, un an întreg)
 39. Cântarul e stricat (amândoi, cu funcționara de la aeroport și un pasager; ianuarie)
-40. Cutia (toți trei; 14–28 decembrie)
-41. Revelion pe front (pisica, cu amândoi)
+40. Peștele de sticlă (amândoi, cu mătușa, vecinii și vânzătorul; după sărbători)
+41. Cutia (toți trei; 14–28 decembrie)
+42. Revelion pe front (pisica, cu amândoi)
