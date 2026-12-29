@@ -39,7 +39,6 @@ const EP=[
  {id:'grupul',eps:['ep2','ep3','andru','viu','ep26','ep37'],p:39.6,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Ce facem de Revelion?',d:'Vor să stea liniștiți acasă. Grupul înțelege că petrecerea e la ei.'},
  {id:'locsigur',eps:['ep2','ep3','andru','viu','ep39'],p:27,cu:['amandoi'],nou:'2026-12-29',t:'La loc sigur',d:'Rezoluția nr. 1 a Andrei: nu mai uită. Lista e pusă bine. Unde, nu mai știe.'},
  {id:'abonamentul',eps:['ep2','ep3','andru','viu','ep40'],p:28.2,cu:['amandoi'],nou:'2026-12-29',t:'Abonamentul',d:'Un an la sală, un singur antrenament. Trebuie scos din bani cumva, numai prin sport nu.'},
- {id:'bomboane',eps:['ep2','ep3','andru','viu','brate','ep26','ep41'],p:24.6,cu:['amandoi'],nou:'2026-12-29',t:'Cutia de bomboane',d:'O dau mai departe nedesfăcută. Apoi sună mătușa: au găsit banii?'},
  {id:'mihaela',eps:['ep2','ep3','andru','viu','brate','ep42'],p:31.5,cu:['amandoi'],nou:'2026-12-29',t:'Mihaela',d:'Andra copiază o urare superbă și o trimite la 148 de oameni. Cu tot cu semnătură.'},
  {id:'maine',eps:['ep2','ep3','andru','viu','brate','ep43'],p:27,cu:['amandoi'],nou:'2026-12-29',t:'Îl scot mâine',d:'Brad la ghiveci, de plantat afară în ianuarie. Andru zice „mâine”. Bradul crește.'},
  {id:'cantarul',eps:['ep2','ep3','andru','viu','brate','ep44'],p:30.8,cu:['amandoi'],nou:'2026-12-29',t:'Cântarul e stricat',d:'Fiecare îl dă cu 3 kile înapoi, pe ascuns. Apoi își cântăresc valiza.'},
