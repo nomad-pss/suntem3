@@ -52,10 +52,15 @@ const harta=e=>{ // ritmul de citire, calculat o dată aici
   const s=vm.createContext({console,Path2D:class{constructor(){}},ctx});
   for(const x of[scene,ritm,...e.eps.map(F)])vm.runInContext(x,s);
   return JSON.parse(vm.runInContext('faRitm(ctx);JSON.stringify({h:HARTA.map(a=>a.map(v=>+v.toFixed(5))),r:RT(DUR)})',s));};
-const HERO=`hero(x,t,m){c=x;ARM=HOOD;const bl=t%3.7<.13,b2=(t+1.6)%4.3<.13;
-  G(345,470+sin(t*1.8)*5,-.02,1,()=>{torso();head({eye:bl?['closed','closed']:['open','open'],gx:m[0],gy:m[1],mouth:'laugh',browUp:8,bun:sin(t*1.8)*.03});withArm(HOOD,()=>arm(-232,350,-205,90+sin(t*5)*14,-120,60));hand(-205,78+sin(t*5)*14,1.4);});
-  G(915,450-sin(t*1.8)*5,.02,1,()=>{andruBody();andruHead({eye:b2?['closed','closed']:['open','open'],gx:m[0],gy:m[1],mouth:'smile'});});
-  cat(632,760,1.12,{t:t*.6,judge:.75,gx:m[0],gy:m[1]});},
+// Antetul: pe perete scrie „SUNTEM 2”, iar pisica îl corectează în 3 (se reia la 9 secunde).
+const HERO=`hero(x,t,m){c=x;ARM=HOOD;const bl=t%3.7<.13,b2=(t+1.6)%4.3<.13,u=t%9,s=u>1.5&&u<2.9;G(600,960,0,.9,()=>{c.translate(-600,-960);
+  G(620,268,sin(t*1.3)*.012,1,()=>{P('M-90,-150 L0,-215 L90,-150',null,7);E(0,-215,9,9,'#ffd769',5);R(-182,-150,364,292,18,'#a5633f',8);R(-156,-124,312,240,8,'#fffaf0',6);txt('SUNTEM',0,-66,62,{ol:0,f:INK});
+    const a=prog(u,1.6,1.9),b=back(prog(u,2.2,2.5)),d=-62*clamp(b);txt('2',d,40,140,{ol:0,f:INK});
+    if(a>0)P('M'+(d-58)+',74 L'+lerp(d-58,d+58,a)+','+lerp(74,6,a),null,15,'#d9344a');if(b>.02)G(66,38,.08,b,()=>txt('3',0,0,165,{ol:0,f:'#d9344a'}));
+    if(u>2.9)G(122,92,.5,.62,()=>{E(0,8,20,16,'#d9344a',0);for(const q of[-1.5,-.5,.5,1.5])E(q*15,-14+Math.abs(q)*5,7,9,'#d9344a',0);});});
+  G(262,480+sin(t*1.8)*5,-.02,.95,()=>{torso();head({eye:bl?['closed','closed']:['open','open'],gx:m[0],gy:m[1],mouth:'laugh',browUp:8,bun:sin(t*1.8)*.03});withArm(HOOD,()=>arm(-232,350,-205,90+sin(t*5)*14,-120,60));hand(-205,78+sin(t*5)*14,1.4);});
+  G(962,460-sin(t*1.8)*5,.02,.95,()=>{andruBody();andruHead({eye:b2?['closed','closed']:['open','open'],gx:m[0],gy:m[1],mouth:'smile'});});
+  cat(620,768,1.1,{t:t*.6,judge:s?.3:.8,gx:s?0:m[0],gy:s?-1:m[1],rot:s?-.05:0});});},
   pisoi(x,t){c=x;ARM=HOOD;cat(230,250,.95,{t:t*.8,judge:.55+.15*sin(t*1.3),gx:sin(t*.9)*.5,gy:-.6,rot:sin(t*1.1)*.06});},`;
 let tot=0;const parts=EP.map((e,i)=>{const{h,r}=harta(e);tot+=r;e.s=Math.round(r);console.log(String(i+1).padStart(2),e.t,r.toFixed(1)+' s');
   return`S.push(function(){${scene}\n${ritm.split('function faRitm')[0]}\n${audio}\n${e.eps.map(x=>fnt(F(x))).join('\n')}\nHARTA=${JSON.stringify(h)};return{${e.id==='bradul-si-pisica'?HERO:''}draw:(x,y)=>render(x,Math.min(ST(y),DUR-.001)),still:(x,t)=>render(x,t),len:RT(DUR),audio:()=>makeAudio()};});`;});

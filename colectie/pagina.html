@@ -72,7 +72,7 @@ input[type=range]{flex:1;height:44px;margin:0;accent-color:#ffe36b;cursor:pointe
 @media(max-width:640px){header>div{grid-template-columns:minmax(0,1fr);gap:0}header section{padding:28px 0 8px}#lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#lista div{padding:10px}#lista b{font-size:17px}#timp{display:none}}
 @media(prefers-reduced-motion:reduce){#lista button{transition:none}#lista button:hover{transform:none}}
 </style></head><body>
-<header><div><section><h1>Povești animate cu Andra, Andru și pisica</h1><p>{Nr} povești scurte despre viața de zi cu zi. Alege una și apasă pe ea.</p><div class="rand"><button class="big" id="oricare">Alege tu pentru mine</button><button class="big alt2" id="abonare" aria-disabled="true">Abonează-te</button></div></section><canvas id="hero" width="1200" height="860" role="img" aria-label="Andra face cu mâna, Andru zâmbește, iar pisica îi judecă pe amândoi"></canvas></div></header>
+<header><div><section><h1>Povești animate cu Andra, Andru și pisica</h1><p>{Nr} povești scurte despre viața de zi cu zi. Alege una și apasă pe ea.</p><div class="rand"><button class="big" id="oricare">Alege tu pentru mine</button><button class="big alt2" id="abonare" aria-disabled="true">Abonează-te</button></div></section><canvas id="hero" width="1200" height="860" role="img" aria-label="Andra face cu mâna, iar Andru zâmbește. Pe tabloul din spate scrie Suntem 2, dar pisica a tăiat cifra și a scris 3"></canvas></div></header>
 <main><nav aria-label="Filtrează poveștile" id="filtre"></nav><ul id="lista"></ul></main>
 <footer><a id="cafea" href="https://ko-fi.com/N0N82CZP8Q" target="_blank" rel="noopener"><img height="36" style="border:0px;height:36px;" src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a></footer>
 <dialog id="kofi" aria-label="Susține poveștile pe Ko-fi"><div class="kbar"><a href="https://ko-fi.com/androo666" target="_blank" rel="noopener">Deschide în Ko-fi</a><button class="big" id="kofi-x">Închide</button></div><div id="kofi-loc"></div></dialog>
@@ -143,7 +143,7 @@ $('oricare').onclick=()=>deschide(Math.floor(Math.random()*M.length));
 dlg.addEventListener('keydown',e=>{if(e.target.id==='bara')return;if(e.key==='ArrowRight')sari(poz+3);else if(e.key==='ArrowLeft')sari(poz-3);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();comuta();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&merge)opreste();});
 const pas=()=>{if(dlg.open){if(merge){poz=acum()-baza;const L=st(cur).len;if(poz>=L){poz=L;opreste();$('urm').textContent='Urmează: '+M[(cur+1)%M.length].t;$('final').hidden=false;$('next2').focus();}deseneaza();}}else if($('abo').open){pis.setTransform(1,0,0,1,0,0);pis.clearRect(0,0,460,460);st(EROU).pisoi(pis,calm?0:acum());}else if(vede&&!calm)erou(acum());requestAnimationFrame(pas);};
-erou(1);butoane();afise();requestAnimationFrame(pas);
+erou(5);butoane();afise();requestAnimationFrame(pas);
 document.fonts?.load('900 80px Nunito','Aăș').then(()=>afise()).catch(()=>{});
 const dinHash=()=>{const i=M.findIndex(m=>'#'+m.id===location.hash);if(i>=0&&i!==cur)deschide(i);};addEventListener('hashchange',dinHash);dinHash();
 }
