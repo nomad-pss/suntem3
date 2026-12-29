@@ -58,5 +58,6 @@
 34. Ce facem de Revelion? (toți trei, cu vecina și grupul; 14 invitați)
 35. La loc sigur (amândoi; rezoluțiile Andrei, 1–2 ianuarie)
 36. Abonamentul (amândoi, cu antrenorul; sala, ianuarie)
-37. Cutia (toți trei; 14–28 decembrie)
-38. Revelion pe front (pisica, cu amândoi)
+37. Cutia de bomboane (amândoi, cu mătușa, vecinul, doctorul și vecina; după sărbători)
+38. Cutia (toți trei; 14–28 decembrie)
+39. Revelion pe front (pisica, cu amândoi)
