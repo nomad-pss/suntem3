@@ -40,7 +40,7 @@ const EP=[
  {id:'locsigur',eps:['ep2','ep3','andru','viu','ep39'],p:27,cu:['amandoi'],nou:'2026-12-29',t:'La loc sigur',d:'Rezoluția nr. 1 a Andrei: nu mai uită. Lista e pusă bine. Unde, nu mai știe.'},
  {id:'abonamentul',eps:['ep2','ep3','andru','viu','ep40'],p:28.2,cu:['amandoi'],nou:'2026-12-29',t:'Abonamentul',d:'Un an la sală, un singur antrenament. Trebuie scos din bani cumva, numai prin sport nu.'},
  {id:'mihaela',eps:['ep2','ep3','andru','viu','brate','ep42'],p:31.5,cu:['amandoi'],nou:'2026-12-29',t:'Mihaela',d:'Andra copiază o urare superbă și o trimite la 148 de oameni. Cu tot cu semnătură.'},
- {id:'maine',eps:['ep2','ep3','andru','viu','brate','ep43'],p:27,cu:['amandoi'],nou:'2026-12-29',t:'Îl scot mâine',d:'Brad la ghiveci, de plantat afară în ianuarie. Andru zice „mâine”. Bradul crește.'},
+ {id:'maine',eps:['ep2','ep3','andru','viu','brate','ep43'],p:28.4,cu:['amandoi'],nou:'2026-12-29',t:'Îl scot mâine',d:'Brad la ghiveci, de plantat afară în ianuarie. Andru zice „mâine”. Bradul crește.'},
  {id:'cantarul',eps:['ep2','ep3','andru','viu','brate','ep44'],p:30.8,cu:['amandoi'],nou:'2026-12-29',t:'Cântarul e stricat',d:'Fiecare îl dă cu 3 kile înapoi, pe ascuns. Apoi își cântăresc valiza.'},
  {id:'pestele',eps:['ep2','ep3','andru','viu','brate','ep26','ep45'],p:31,cu:['amandoi'],nou:'2026-12-29',t:'Peștele de sticlă',d:'Dau cadoul mai departe. Mătușa îl aduce înapoi, ca pereche.'},
  {id:'cutia',eps:['ep2','ep3','andru','ep8','viu','ep21'],p:24.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Cutia',d:'Andra ia un pat nou pentru pisică. Pisica preferă cutia, iar patul se returnează doar în ea.'},

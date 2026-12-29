@@ -1,9 +1,9 @@
 /* Episodul 43: Îl scot mâine (amândoi, vecinul de sus, vecina; un an întreg).
    Brad la ghiveci: trebuia plantat afară în ianuarie. Andru tot spune „mâine”, bradul crește până în tavan; când îl ridică, coroana ajunge la vecin și lor le rămâne ghiveciul.
    Folosește ep2, ep3, andru, viu, brate (corpurile întregi). */
-DUR=36.4;
-CUT={ian:2.8,feb:5.6,pas:7.8,iul:10,tel:12.8,azi:15.4,tro:18,sus:20,mer:22.8,sec:25.6,fin:29.6};
-REPLICI=[['andra',.3,1],['andru',CUT.ian+.4,.8],['andru',CUT.feb+.4,.7],['andru',CUT.pas+.4,.7],['andru',CUT.iul+.3,.9],['andra',CUT.tel+.3,1],['andra',CUT.azi+.3,.9],['vecin',CUT.mer+.3,1],['andra',CUT.sec+.4,1],['andru',CUT.fin+1,1]];
+DUR=37.8;
+CUT={ian:2.8,feb:5.6,pas:7.8,iul:10,tel:12.8,azi:16.8,tro:19.4,sus:21.4,mer:24.2,sec:27,fin:31};
+REPLICI=[['andra',.3,1],['andru',CUT.ian+.4,.8],['andru',CUT.feb+.4,.7],['andru',CUT.pas+.4,.7],['andru',CUT.iul+.3,.9],['andra',CUT.tel+2.1,1],['andra',CUT.azi+.3,.9],['vecin',CUT.mer+.3,1],['andra',CUT.sec+.4,1],['andru',CUT.fin+1,1]];
 /* ---------- BRADUL ---------- y = fundul ghiveciului; n etaje, W jumătatea lățimii, st pasul, tr trunchiul gol, ind = vârful îndoit de tavan */
 const V44=['#2f8f5b','#2a8253'];
 const ghiveci44=(x,y,s=1)=>G(x,y,0,s,()=>{P('M-74,-112 L74,-112 L54,0 L-54,0Z','#c96f45',10);R(-88,-138,176,40,8,'#e08a5c',10);});
@@ -23,6 +23,8 @@ function geam44(x,y,w,h,sez,t){R(x,y,w,h,18,{iarna:'#1b2466',primavara:'#9fdcf0'
 function tavan44(){c.fillStyle='#d5e4e0';c.fillRect(-500,-500,2100,1080);R(-500,572,2100,30,0,'#f4e4d2',9);}
 function camera44(t,sez,o={}){const g=c.createLinearGradient(0,590,0,1500);g.addColorStop(0,'#2f7f86');g.addColorStop(1,'#63b0a4');c.fillStyle=g;c.fillRect(-500,560,2100,1000);c.fillStyle='rgba(255,255,255,.06)';for(let x=-400;x<1500;x+=120)c.fillRect(x,590,56,900);geam44(60,660,300,300,sez,t);c.fillStyle='#a5633f';c.fillRect(-500,1500,2100,1100);P('M-500,1500 L1600,1500',null,10,'#f4e4d2');if(!o.fara)tavan44();}
 const canapea44=()=>G(0,0,0,1,()=>{R(-190,980,800,900,100,'#c2566b',9);R(-190,1250,200,640,70,'#d96c80',9);R(440,1250,190,640,70,'#d96c80',9);R(0,1400,450,480,50,'#d96c80',9);});
+/* televizorul de pe perete */
+function tv44(){R(330,690,420,264,14,'#1a1626',11);R(348,708,384,228,6,'#4d8fd6',0);E(430,800,60,44,'#fff',0);E(480,790,50,40,'#fff',0);P('M348,870 Q540,815 732,870 L732,936 L348,936Z','#8fd17a',0);}
 function perete44(t){c.fillStyle='#ecc98f';c.fillRect(-500,-500,2100,3100);c.fillStyle='rgba(180,110,60,.16)';for(let i=0;i<9;i++)for(let j=0;j<8;j++)G(-20+j*160+(i%2)*80,560+i*130,PI/4,1,()=>c.fillRect(-14,-14,28,28));c.fillStyle='#7d5a45';c.fillRect(-500,1500,2100,1200);P('M-500,1500 L1600,1500',null,10);for(let i=0;i<4;i++)P(`M-500,${1610+i*130} L1600,${1610+i*130}`,null,5,'rgba(40,20,50,.3)');}
 /* parchetul spart: gaura → f (coroana) → scândurile din față */
 function gaura44(x,y,f,k=1){E(x,y,215*k,66*k,'#2b2438',9);for(let i=0;i<6;i++){const a=PI+(i+.5)*PI/6;P(`M${x+Math.cos(a-.2)*200*k},${y+sin(a-.2)*58*k} L${x+Math.cos(a)*265*k},${y+sin(a)*140*k-24} L${x+Math.cos(a+.2)*200*k},${y+sin(a+.2)*58*k}Z`,'#a87a58',8);}
@@ -48,13 +50,21 @@ render=function(ctx,t){start(ctx);VT=RT(t);const C=CUT,vb=u=>sin(u*13)>.1&&u<1.6
   else if(t<C.iul){const u=t-C.pas;shotCam(u,540,1080,1.02,()=>{camera44(t,'primavara');lenes44(t,u,{cap:urechi44});brad44(790,1780,{n:6,W:240,st:112,dec:'ou',sw:sin(u*3)*.005});});caption(['De Paște:',{s:'„MÂINE.”',f:YEL}],t,C.pas+.06,240,132);}
   else if(t<C.tel){const u=t-C.iul,S=[-128,590],D=[64,446,{cotul:[290,462]}];shotCam(u,540,1080,1.02,()=>{camera44(t,'vara',{fara:1});lenes44(t,u,{p:{hood:0,col:'#ffd769',mcol:'#f6cda9',mdk:'#f6cda9',pant:'#ff9f43'},fata:{eye:['happy','happy']},tine:()=>G(-136,74,0,1,()=>{P('M196,250 L176,130',null,20,INK);P('M196,250 L176,130',null,9,RED);P('M156,190 L250,190 L236,400 L170,400Z','#e3f5fb',9);P('M163,236 L243,236 L232,394 L174,394Z','#ffb347',0);}),dr:[64,446,{m:'pumn',cotul:[290,462]}],peste:()=>maneci44(S,D,'#ffd769')});
       const L=brad44(745,1790,{n:8,W:290,st:110,ind:1.1,sw:0});/* ochelari de soare și colac pe brad */const[a,b]=L[4];for(const q of[-1,1])R(a+q*62-52,b-92,104,70,26,'#2b2438',8);P(`M${a-16},${b-66} L${a+16},${b-66}`,null,14);for(const q of[-1,1])P(`M${a+q*62-26},${b-74} l22,-8`,null,8,'#8fa6cf');P(`M${a-34},${b+8} q34,26 68,0`,null,9);const m=L[1];E(m[0],m[1]-36,248,64,'#ff7fa5',10);for(let i=0;i<5;i++)E(m[0]-190+i*95,m[1]-36+[18,42,50,42,18][i]*.5,30,24,'#fff',0);tavan44();});caption(['Iulie: „Măcar',{s:'ține UMBRĂ.”',f:YEL}],t,C.iul+.06,240,116);}
-  else if(t<C.azi){const u=t-C.tel;shotCam(u,540,1080,1.02,()=>{camera44(t,'toamna');const rand=(y,w,k,off)=>{for(let i=-1;i<7;i++)P(`M${off+i*w-w*.62},${y} L${off+i*w},${y-w*1.05} L${off+i*w+w*.62},${y} Q${off+i*w+w*.3},${y+34} ${off+i*w},${y+10} Q${off+i*w-w*.3},${y+34} ${off+i*w-w*.62},${y}Z`,V44[k%2]);};
-      c.save();c.beginPath();c.rect(-600,600,2400,2400);c.clip();for(let k=7;k>=0;k--)rand(900+k*130-0,230,k,k%2?0:115);c.restore();
-      const d=Math.sin(u*2)*8;om('andra',300,1110,.8,{sezi:1,fata:{eye:u>1.3?['tiny','tiny']:['open','open'],gx:sin(u*3),mouth:sin(u*13)>.1&&u<1.6?'o':'flat',browUp:8},tine:()=>G(226,60,.3,1,()=>{R(-26,-90,52,150,14,'#2b2438',8);for(let i=0;i<3;i++)E(0,-60+i*34,9,9,i?'#8fa6cf':'#ff5d6c',0);}),dr:[226,96,{m:'pumn'}],st:[-220+d,250,{m:'desch'}]});
-      om('andru',790,1110,.8,{sezi:1,fata:{eye:['half','half'],mouth:'flat',glasses:1},st:[-220,230,{m:'desch'}],dr:[222-d,230,{m:'desch'}]});
-      for(let k=0;k<6;k++)rand(1600+k*130,240,k,k%2?0:120);tavan44();});caption(['Andra: „Unde e',{s:'TELEVIZORUL?”',f:YEL}],t,C.tel+.06,240,108);}
-  else if(t<C.sus){const T=t>=C.tro,u=t-C.azi,v=t-C.tro,h=sin(u*9)*(T?0:7),k=T?eo(prog(v,0,.22)):0,j=T?Math.max(0,1-v*1.8):0,P0=lerp(1560,985,k)+h;cam(1.02+j*.05,540+sin(t*75)*26*j,1080+sin(t*61)*22*j,()=>{camera44(t,'toamna',{fara:1});
-      const br=()=>{c.save();c.beginPath();c.rect(-600,T?546:-900,2400,4000);c.clip();brad44(540,P0,{n:8,W:250,st:92,tr:60,ind:T?0:1.25});c.restore();};if(!T)br();
+  else if(t<C.azi){const u=t-C.tel,B=[.35,.95,1.55],K=1+.3*back(prog(u,B[0],B[0]+.28))+.4*back(prog(u,B[1],B[1]+.28))+1.75*back(prog(u,B[2],B[2]+.34)),j=Math.max(...B.map((b,q)=>u>b?Math.max(0,1-(u-b)*2.6)*(.5+q*.4):0)),e=Math.min(1,(K-1)/2.45),z=sin(u*40)*2*e;
+    cam(1.02+j*.03,540+sin(t*75)*20*j,1080+sin(t*61)*16*j,()=>{camera44(t,'toamna',{fara:1});
+      /* televizorul de pe perete, înghițit de brad */tv44();
+      if(e>.03)for(const[y,w,h,d]of[[900,640,470,1],[1040,760,430,0]])P(`M540,${y-h*Math.min(1,e*1.3)} L${540+w*e},${y} Q${540+w*e/2},${y+40} 540,${y+14} Q${540-w*e/2},${y+40} ${540-w*e},${y}Z`,V44[d]);
+      brad44(540,1800,{n:8,W:215*K,st:112,tr:40,ind:1.15,sw:sin(u*20)*.004*j});
+      /* ei, împinși spre pereți */const ax=lerp(285,118,e)-z,bx=lerp(795,962,e)+z,sx=lerp(.78,.6,e),n=u>B[1];
+      om('andra',ax,1130,[sx,.78],{r:-.07*e,fata:{eye:u>.4?['tiny','tiny']:['open','open'],gx:.8,gy:n?-.5:0,mouth:n?(u>2&&u<3.4&&sin(u*13)>.1?'o':'wobble'):'flat',browUp:n?22:4},tine:()=>G(232,150,.3,1,()=>{R(-26,-90,52,150,14,'#2b2438',8);for(let i=0;i<3;i++)E(0,-60+i*34,9,9,i?'#8fa6cf':'#ff5d6c',0);}),dr:[232,186,{m:'pumn',cotul:[330,330]}]});
+      om('andru',bx,1130,[sx,.78],{r:.07*e,fata:{eye:u>.4?['tiny','tiny']:['half','half'],gx:-.8,gy:n?-.5:0,mouth:n?'wobble':'flat',glasses:1,browUp:n?22:0},st:n?[-250,250,{m:'desch',cotul:[-316,400]}]:null});
+      /* crengile din față, peste ei; apoi ghiveciul */if(u>B[0]){const f=Math.min(1.05,Math.max(0,e)),g=prog(u,B[0],B[0]+.12);for(const[y0,w0,d]of[[1480,560,1],[1580,620,0],[1690,680,1],[1810,740,0]]){const y=lerp(y0-150,y0,f),w=lerp(205,w0,f)*lerp(.55,1,g),h=lerp(215,250,f)*lerp(.6,1,g);P(`M540,${y-h} L${540+w},${y} Q${540+w/2},${y+40} 540,${y+14} Q${540-w/2},${y+40} ${540-w},${y}Z`,V44[d]);}}
+      ghiveci44(540,lerp(1800,1960,e),1+.15*e);tavan44();
+      for(const[q,b]of B.entries())for(let i=0;i<16;i++){const p=(u-b)/.8;if(p<=0||p>=1)continue;const a=i*.393+q,d=(160+q*90)+eo(p)*(300+h44(i,q)*260);G(540+Math.cos(a)*d,1250+sin(a)*d*.8+p*p*260,a+p*5,1,()=>P('M-20,0 L20,0',null,11,i%2?'#2f8f5b':'#5cb878'));}
+      if(u>B[2]&&u<B[2]+.6)G(540,1010,-.06,back(prog(u,B[2],B[2]+.2)),()=>txt('PUF!',0,0,190,{f:'#fff'}));});
+    if(u<2)caption(['Octombrie:',{s:'CREȘTE.',f:YEL}],t,C.tel+.06,240,132);else caption(['Andra: „Unde e',{s:'TELEVIZORUL?”',f:YEL}],t,C.tel+2,240,108);}
+  else if(t<C.sus){const T=t>=C.tro,u=t-C.azi,v=t-C.tro,h=sin(u*9)*(T?0:7),k=T?eo(prog(v,0,.22)):0,j=T?Math.max(0,1-v*1.8):0,P0=lerp(1560,985,k)+h;cam(1.02+j*.05,540+sin(t*75)*26*j,1080+sin(t*61)*22*j,()=>{camera44(t,'toamna',{fara:1});tv44();
+      const br=()=>{c.save();c.beginPath();c.rect(-600,T?606:-900,2400,4000);if(T)c.rect(432,546,216,60);c.clip();for(const[y0,w0,h,d]of[[900,640,470,1],[1040,760,430,0]]){const y=y0+(P0-1560),w=w0*lerp(1,.4,k);P(`M540,${y-h} L${540+w},${y} Q${540+w/2},${y+40} 540,${y+14} Q${540-w/2},${y+40} ${540-w},${y}Z`,V44[d]);}brad44(540,P0,{n:8,W:lerp(640,250,k),st:92,tr:60,ind:T?0:1.25});c.restore();};if(!T)br();
       tavan44();if(T){crapa44(540,Math.min(1,k),P0-120);if(k<.97)br();ghiveci44(540,P0);}
       const H=q=>T?[q*lerp(330,214,k),lerp(500,-60,k),{m:k>.5?'desch':'pumn'}]:[q*330,(P0-40-960)/.8-160,{m:'pumn',cotul:[q*282,470]}];
       om('andra',215,960,.8,{fata:{eye:T?['tiny','tiny']:['closed','closed'],gx:T?.6:0,gy:T?-.7:0,mouth:T?'o':(u<1.3&&sin(u*13)>.1?'o':'wobble'),browUp:T?24:-4,brow:T?0:.6},dr:H(1),...(T?{st:[-190,60,{m:'desch'}]}:{})});
@@ -69,13 +79,13 @@ render=function(ctx,t){start(ctx);VT=RT(t);const C=CUT,vb=u=>sin(u*13)>.1&&u<1.6
       G(540,1440,sin(u*2.4)*.03,1,()=>ghiveci44(0,0,.9));
       om(0,235,770,.38,{fata:{eye:['happy','happy'],mouth:'laugh'},cap:hat,dr:[226,40+sin(u*9)*24,{m:'desch'}]});om(1,845,770,.38,{fata:{eye:['happy','happy'],mouth:'laugh'},cap:hat,st:[-226,40-sin(u*9)*24,{m:'desch'}]});
       om('andra',300,1415,.38,{fata:{eye:['half','half'],gx:.5,gy:-.6,mouth:sin(u*13)>.1&&u<1.8?'o':'flat'},st:[-176,560,{m:'pumn',cotul:[-306,430]}],dr:[176,560,{m:'pumn',cotul:[306,430]}]});om('andru',790,1415,.38,{fata:{eye:['open','open'],gx:-.5,gy:-.7,mouth:'wobble',glasses:1}});});caption(['Andra: „Noi avem',{s:'GHIVECIUL.”',f:YEL}],t,C.sec+.06,240,110);}
-  else{const u=t-C.fin,n=u>1;cam(1.02+u*.01,540,1080,()=>{camera44(t,'iarna');glow(540,600,260,.7,'255,235,150');crapa44(540,1,900);c.fillStyle='#d5e4e0';G(540,1010,sin(u*2.4)*.035,1.25,()=>{ghiveci44(0,0);P('M0,-96 l0,20',null,5);DEC44.glob(0,-46,0);});cad44(540,1760,1.15);
+  else{const u=t-C.fin,n=u>1;cam(1.02+u*.01,540,1080,()=>{camera44(t,'iarna');tv44();glow(540,600,260,.7,'255,235,150');crapa44(540,1,900);c.fillStyle='#d5e4e0';G(540,1010,sin(u*2.4)*.035,1.25,()=>{ghiveci44(0,0);P('M0,-96 l0,20',null,5);DEC44.glob(0,-46,0);});cad44(540,1760,1.15);
       om('andra',215,970,.82,{fata:{eye:n?['half','half']:['open','open'],gx:n?.9:.6,gy:n?0:-.5,mouth:'flat',brow:u>2.4?.9:0},st:[-176,560,{m:'pumn',cotul:[-306,430]}],dr:[176,560,{m:'pumn',cotul:[306,430]}]});
       om('andru',868,970,.82,{fata:{eye:u>2.8?['closed','closed']:['half','half'],gx:-.7,mouth:n&&u<2.8&&sin(u*13)>.1?'o':'smile',glasses:1},st:n?[-250,170+sin(u*6)*24,{m:'desch'}]:null});});caption(['Andru: „Îl scot…',{s:u>1.7?'MÂINE.”':' ',f:YEL}],t,C.fin+.6,240,112);}
 };
 score=function({a,env,raw,tone,noise,music,mid}){const C=CUT,or=[[60,64,67,72],[62,65,69,74],[64,67,71,76],[62,65,71,74]],jos=x=>[67,63,60].forEach((n,i)=>tone(x+i*.15,mid(n),.35,.26,'triangle')),maine=(x,k)=>{tone(x,mid(64-k),.22,.24,'triangle');tone(x+.24,mid(60-k),.5,.24,'triangle',mid(58-k));},creste=x=>{for(let i=0;i<5;i++)tone(x+i*.06,mid(60+i*3),.09,.12,'triangle');};
   music(.1,C.ian-.05,120,1.2,or);noise(C.ian+.1,.12,.35,500,1,200);tone(C.ian+.1,170,.12,.25,'triangle',90);maine(C.ian+.9,0);for(const[k,i]of[['feb',0],['pas',1],['iul',2]]){creste(C[k]+.08);maine(C[k]+.8,-i);music(C[k]+.1,C[k]+2.1,104+i*8,.7,or);}
-  noise(C.tel,2.4,.1,2400,.7,1700);for(let i=0;i<6;i++)noise(C.tel+.2+i*.36,.12,.2,3400,1.4,2200);jos(C.tel+1.3);
+  [.35,.95,1.55].forEach((b,i)=>{noise(C.tel+b,.35,.3+i*.1,900-i*200,.7,2600);tone(C.tel+b,mid(48-i*3),.4,.3,'triangle',mid(60-i*3));for(let k=0;k<4;k++)noise(C.tel+b+.15+k*.09,.06,.16,3400,1.4,2200);});jos(C.tel+2.2);
   for(let i=0;i<5;i++)tone(C.azi+.1+i*.45,mid(43+i*2),.3,.26,'triangle',mid(45+i*2));tone(C.azi+1.4,mid(60),1.15,.09,'sawtooth',mid(76));
   noise(C.tro,.8,.6,700,.6,200);noise(C.tro,.18,.5,2600,.8,700);tone(C.tro,130,.5,.45,'triangle',42);for(let i=0;i<9;i++)noise(C.tro+.4+i*.12,.06,.2,1200+i*90,1.6,500);
   tone(C.sus+.05,mid(69),.35,.12,'sine');noise(C.sus+.45,.5,.5,900,.6,250);tone(C.sus+.45,140,.4,.35,'triangle',50);for(let i=0;i<7;i++)noise(C.sus+.8+i*.1,.05,.18,1700,1.6,800);jos(C.sus+1.5);
