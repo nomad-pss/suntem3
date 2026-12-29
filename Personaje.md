@@ -59,5 +59,6 @@
 35. La loc sigur (amândoi; rezoluțiile Andrei, 1–2 ianuarie)
 36. Abonamentul (amândoi, cu antrenorul; sala, ianuarie)
 37. Cutia de bomboane (amândoi, cu mătușa, vecinul, doctorul și vecina; după sărbători)
-38. Cutia (toți trei; 14–28 decembrie)
-39. Revelion pe front (pisica, cu amândoi)
+38. Mihaela (amândoi, cu vecina, șeful, colegii și Mihaela; mesajul copiat, 1 ianuarie)
+39. Cutia (toți trei; 14–28 decembrie)
+40. Revelion pe front (pisica, cu amândoi)

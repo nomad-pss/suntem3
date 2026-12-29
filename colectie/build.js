@@ -40,6 +40,7 @@ const EP=[
  {id:'locsigur',eps:['ep2','ep3','andru','viu','ep39'],p:27,cu:['amandoi'],nou:'2026-12-29',t:'La loc sigur',d:'Rezoluția nr. 1 a Andrei: nu mai uită. Lista e pusă bine. Unde, nu mai știe.'},
  {id:'abonamentul',eps:['ep2','ep3','andru','viu','ep40'],p:28.2,cu:['amandoi'],nou:'2026-12-29',t:'Abonamentul',d:'Un an la sală, un singur antrenament. Trebuie scos din bani cumva, numai prin sport nu.'},
  {id:'bomboane',eps:['ep2','ep3','andru','viu','brate','ep26','ep41'],p:24.6,cu:['amandoi'],nou:'2026-12-29',t:'Cutia de bomboane',d:'O dau mai departe nedesfăcută. Apoi sună mătușa: au găsit banii?'},
+ {id:'mihaela',eps:['ep2','ep3','andru','viu','brate','ep42'],p:31.5,cu:['amandoi'],nou:'2026-12-29',t:'Mihaela',d:'Andra copiază o urare superbă și o trimite la 148 de oameni. Cu tot cu semnătură.'},
  {id:'cutia',eps:['ep2','ep3','andru','ep8','viu','ep21'],p:24.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Cutia',d:'Andra ia un pat nou pentru pisică. Pisica preferă cutia, iar patul se returnează doar în ea.'},
  {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
 const fnt=s=>s.replaceAll('"Segoe UI Black","Segoe UI"','"Segoe UI Black","Nunito","Segoe UI",sans-serif');
