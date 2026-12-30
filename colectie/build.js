@@ -38,6 +38,7 @@ const EP=[
  {id:'ce-mancam',eps:['ep2','ep3','andru','viu','brate','ep48'],p:19.8,cu:['amandoi'],nou:'2026-12-30',t:'Ce vrei să mâncăm?',d:'Andra vrea „orice”. Andru propune tot. Nu, nu asta.'},
  {id:'fara-mine',eps:['ep2','ep3','andru','viu','brate','ep49'],p:16.6,cu:['amandoi'],nou:'2026-12-30',t:'Fără mine nu te uiți!',d:'Serialul se vede doar împreună, au jurat. Apoi se face ora 01:00.'},
  {id:'parola',eps:['ep2','ep3','andru','viu','brate','ep50'],p:20,cu:['amandoi'],nou:'2026-12-30',t:'Parola greșită',d:'La cafenea, Andru își ascunde parola de toată lumea. Toată lumea o știe, mai puțin el.'},
+ {id:'curierul',eps:['ep2','ep3','andru','viu','brate','ep51'],p:22.9,cu:['amandoi'],nou:'2026-12-30',t:'Curierul',d:'Andra așteaptă un colet toată ziua. Curierul vine fix când e la duș.'},
  {id:'blugii',eps:['ep2','ep3','andru','viu','ep26','ep32','ep36'],p:10.6,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Blugii',d:'Andra vrea să intre în blugii ei preferați. Nasturele are altă părere.'},
  {id:'noi-plecam',eps:['ep2','ep3','andru','viu','brate','ep47'],p:22,cu:['amandoi'],nou:'2026-12-30',t:'Noi plecăm',d:'E 22:00 și musafirii se ridică să plece. Mai au doar o vorbă, la ușă.'},
  {id:'grupul',eps:['ep2','ep3','andru','viu','ep26','ep37'],p:39.6,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Ce facem de Revelion?',d:'Vor să stea liniștiți acasă. Grupul înțelege că petrecerea e la ei.'},
