@@ -44,7 +44,8 @@ const EP=[
  {id:'cantarul',eps:['ep2','ep3','andru','viu','brate','ep44'],p:30.8,cu:['amandoi'],nou:'2026-12-29',t:'Cântarul e stricat',d:'Fiecare îl dă cu 3 kile înapoi, pe ascuns. Apoi își cântăresc valiza.'},
  {id:'pestele',eps:['ep2','ep3','andru','viu','brate','ep26','ep45'],p:31,cu:['amandoi'],nou:'2026-12-29',t:'Peștele de sticlă',d:'Dau cadoul mai departe. Mătușa îl aduce înapoi, ca pereche.'},
  {id:'cutia',eps:['ep2','ep3','andru','ep8','viu','ep21'],p:24.6,cu:['amandoi','pisica'],nou:'2026-12-28',t:'Cutia',d:'Andra ia un pat nou pentru pisică. Pisica preferă cutia, iar patul se returnează doar în ea.'},
- {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'}];
+ {id:'revelion-pe-front',eps:['ep2','ep3','andru','ep8','ep11'],p:6.4,cu:['pisica','craciun'],t:'Revelion pe front',d:'E ora 18:00 și afară se aude un POC. Pisica știe ce are de făcut.'},
+ {id:'fermoarul',eps:['ep2','ep3','andru','ep11','viu','brate','ep22','ep46'],p:28.5,cu:['amandoi'],nou:'2026-12-30',t:'Fermoarul',d:'Două benzi devin una. Andru lasă politicos pe cineva în față. Apoi pe toată lumea.'}];
 const fnt=s=>s.replaceAll('"Segoe UI Black","Segoe UI"','"Segoe UI Black","Nunito","Segoe UI",sans-serif');
 const scene=fnt(F('scene')),ritm=F('ritm'),audio=F('export').split('/* MP4 minimal')[0];
 const harta=e=>{ // ritmul de citire, calculat o dată aici
