@@ -35,6 +35,7 @@ const EP=[
  {id:'planul',eps:['ep2','ep3','andru','viu','ep32'],p:11.6,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Planul',d:'Pisica pune ceva la cale. Andra își încuie rochia neagră în seif.'},
  {id:'100-de-sarmale',eps:['ep2','ep3','andru','ep10','viu','ep28','ep32','ep33'],p:17,cu:['amandoi','pisica'],nou:'2026-12-29',t:'100 de sarmale',d:'Sarmalele de Crăciun nu se mai termină. Andru a calculat și cât mai durează.'},
  {id:'caserolele-mamei',eps:['ep2','ep3','andru','ep10','viu','ep28','ep32','ep33','ep34'],p:14.4,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Caserolele mamei',d:'Mama își vrea caserolele înapoi. Sunt 47, iar una e ocupată.'},
+ {id:'ce-mancam',eps:['ep2','ep3','andru','viu','brate','ep48'],p:19.8,cu:['amandoi'],nou:'2026-12-30',t:'Ce vrei să mâncăm?',d:'Andra vrea „orice”. Andru propune tot. Nu, nu asta.'},
  {id:'blugii',eps:['ep2','ep3','andru','viu','ep26','ep32','ep36'],p:10.6,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Blugii',d:'Andra vrea să intre în blugii ei preferați. Nasturele are altă părere.'},
  {id:'noi-plecam',eps:['ep2','ep3','andru','viu','brate','ep47'],p:22,cu:['amandoi'],nou:'2026-12-30',t:'Noi plecăm',d:'E 22:00 și musafirii se ridică să plece. Mai au doar o vorbă, la ușă.'},
  {id:'grupul',eps:['ep2','ep3','andru','viu','ep26','ep37'],p:39.6,cu:['amandoi','pisica'],nou:'2026-12-29',t:'Ce facem de Revelion?',d:'Vor să stea liniștiți acasă. Grupul înțelege că petrecerea e la ei.'},
