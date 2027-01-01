@@ -22,12 +22,12 @@ function brat(q,t,p){const o=t[2]||{},b=o.cotul?{sx:q*UMX,sy:UMY,ex:o.cotul[0],e
   /* umărul se topește în corp: rămâne doar cuta de la subraț */
   E(q*(UMX-26),UMY+2,42,44,p.mcol||p.col,0,0);E(q*(UMX-6),UMY-2,39,39,p.mcol||p.col,0);
   G(wx,wy,A,1,()=>R(-16,-43,28,86,12,p.mdk||p.dk,7));}
-function pantaloni(p,sezi){for(const q of[-1,1]){if(sezi){R(q*112-54,690,108,230,30,p.pant,9);P(`M${q*112-62},948 Q${q*112-66},900 ${q*112},896 Q${q*112+66},900 ${q*112+62},948Z`,p.pf,9);R(q*108-84,585,168,150,66,p.pant,9);P(`M${q*108-40},712 q40,14 80,0`,null,5,'rgba(40,20,50,.35)');}
-    else{R(q*92-66,590,132,280,24,p.pant,9);P(`M${q*98-72},905 Q${q*98-76},846 ${q*98},842 Q${q*98+76},846 ${q*98+72},905Z`,p.pf,9);}}}
+function pantaloni(p,sezi,al){for(const q of[-1,1])G(0,al===undefined?0:-Math.max(0,q*sin(al))*110,0,1,()=>{if(sezi){R(q*112-54,690,108,230,30,p.pant,9);P(`M${q*112-62},948 Q${q*112-66},900 ${q*112},896 Q${q*112+66},900 ${q*112+62},948Z`,p.pf,9);R(q*108-84,585,168,150,66,p.pant,9);P(`M${q*108-40},712 q40,14 80,0`,null,5,'rgba(40,20,50,.35)');}
+    else{R(q*92-66,590,132,280,24,p.pant,9);P(`M${q*98-72},905 Q${q*98-76},846 ${q*98},842 Q${q*98+76},846 ${q*98+72},905Z`,p.pf,9);}});}
 function trunchi(p){const k=sin(VT*2.1+(p===OM.andru?1.7:0));G(0,640,0,[1+.005*k,1+.008*k],()=>G(0,-640,0,1,()=>{if(p.hood)P('M-165,235 C-185,110 185,110 165,235 Q0,300 -165,235Z',p.dk);R(-44,130,88,100,30,p.skin,6);P('M-40,196 Q0,226 40,196',null,14,'rgba(120,50,50,.18)');
   P('M-92,205 C-150,212 -206,226 -238,284 L-206,400 L-212,600 Q-212,642 -172,642 L172,642 Q212,642 212,600 L206,400 L238,284 C206,226 150,212 92,205 Q0,276 -92,205Z',p.col,9);P('M-210,602 Q0,620 210,602',null,6,p.hood?p.dk:'rgba(40,20,50,.3)');if(p.hood)P('M-46,246 q-6,50 2,86 M46,246 q8,46 0,74',null,7,'#fff3d0');}));}
 function om(cine,x,y,s,o={}){const p={...OM[cine],...(o.p||{})},f={eye:['open','open'],mouth:'flat',...(o.fata||{})},id=sin(VT*1.7+x)*5;
-  G(x,y,o.r||0,s,()=>{if(o.spate)o.spate();if(!o.sezi)pantaloni(p,0);trunchi(p);if(o.haina)o.haina();if(o.sezi)pantaloni(p,1);if(o.burta)o.burta(p);
+  G(x,y,o.r||0,s,()=>{if(o.spate)o.spate();if(!o.sezi)pantaloni(p,0,o.alerg);trunchi(p);if(o.haina)o.haina();if(o.sezi)pantaloni(p,1);if(o.burta)o.burta(p);
     if(cine==='andra')head(f);else if(cine==='andru')andruHead(f);else{const F=FOLK[cine];head({style:F[0],hair:F[1],skin:F[2],lid:F[2],brow:0,stache:cine===0,glasses:cine===5,...f});}
     if(o.cap)o.cap();if(o.tine)o.tine();
     const jos=q=>o.sezi?[q*128,590+id*.4]:[q*262,676+id*.5];brat(-1,o.st||jos(-1),p);brat(1,o.dr||jos(1),p);if(o.peste)o.peste();});}
